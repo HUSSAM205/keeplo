@@ -90,7 +90,8 @@ Files in `src/app/` apply site-wide. To give a page its own share image, put an 
 
 ## Deployment
 
-- **Repository:** https://github.com/HUSSAM205/keeplo-website (branch `main`)
+- **Repository:** https://github.com/HUSSAM205/keeplo (branch `main`)
+- **Production URL:** https://keeplo.vercel.app (custom domain `keeplo.com`, with `www.keeplo.com` redirecting to it, once DNS points to Vercel)
 - **Hosting:** Vercel project `keeplo`, framework preset Next.js, root directory `./`,
   default build (`next build`), install (`npm install`, which uses `package-lock.json`) and output settings.
 - **Workflow:** every push to `main` triggers a production deployment on Vercel.
