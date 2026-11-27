@@ -457,7 +457,15 @@ const MOBILE_MAX = {
   wide: { phone: 0.85, tablet: 1 },
 };
 /* Gap above the stage (24px) and the stage's own top and bottom padding (8px each). */
-const MOBILE_STAGE_SPACE = 24 + 16;
+const MOBILE_STAGE_PADDING = 8;
+const MOBILE_STAGE_SPACE = 24 + MOBILE_STAGE_PADDING * 2;
+/* How far (device units) the blob reaches above the device: the tablet's blob
+ * starts 78 above it. The stage reserves this room so the blob stays behind the
+ * device and never runs into the step card above it. */
+const MOBILE_BLOB_OVERHANG = {
+  phone: Math.max(0, -mobileBlob.phone.y),
+  tablet: Math.max(0, -mobileBlob.tablet.y),
+};
 
 function MobileDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
   const tab = tabs[tabIndex];
@@ -529,12 +537,22 @@ function MobileDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
 
   // Tablets (a stage 500px or wider) and the lg side-by-side layout use the larger sizes.
   const max = MOBILE_MAX[room && (room.wide || room.width >= 500) ? "wide" : "narrow"];
+  // The device and the blob's overhang above it both fit in the room left.
   const fit = (device: "phone" | "tablet") =>
     room
-      ? clamp(Math.min(room.height / DEVICE[device].height, (room.width - 16) / DEVICE[device].width), 0.2, max[device])
+      ? clamp(
+          Math.min(
+            room.height / DEVICE[device].height,
+            (room.height + MOBILE_STAGE_PADDING) / (DEVICE[device].height + MOBILE_BLOB_OVERHANG[device]),
+            (room.width - 16) / DEVICE[device].width,
+          ),
+          0.2,
+          max[device],
+        )
       : max[device];
   const scales = { phone: fit("phone"), tablet: fit("tablet") };
-  const stageHeight = DEVICE[tab.device].height * scales[tab.device] + 16;
+  const stageTop = Math.max(MOBILE_STAGE_PADDING, MOBILE_BLOB_OVERHANG[tab.device] * scales[tab.device]);
+  const stageHeight = DEVICE[tab.device].height * scales[tab.device] + stageTop + MOBILE_STAGE_PADDING;
 
   return (
     <div className="mx-auto flex w-full max-w-[560px] flex-col items-center lg:max-w-[960px] xl:hidden">
@@ -593,7 +611,7 @@ function MobileDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
           {/* Stage: blob and device, centred; the device moves with the card while dragging. */}
           <div ref={stageRef} aria-hidden="true" style={{ height: stageHeight }} className="relative w-full lg:flex-1">
             <div
-              style={{ translate: `${offset}px 0` }}
+              style={{ translate: `${offset}px 0`, paddingTop: stageTop, paddingBottom: MOBILE_STAGE_PADDING }}
               className={`absolute inset-0 grid place-items-center ${dragging ? "" : "transition-[translate] duration-300 ease-out motion-reduce:transition-none"}`}
             >
               {tabs.map((t, index) => (
