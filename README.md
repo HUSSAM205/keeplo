@@ -91,7 +91,8 @@ Files in `src/app/` apply site-wide. To give a page its own share image, put an 
 ## Deployment
 
 - **Repository:** https://github.com/HUSSAM205/keeplo (branch `main`)
-- **Production URL:** https://keeplo.vercel.app (custom domain `keeplo.com`, with `www.keeplo.com` redirecting to it, once DNS points to Vercel)
+- **Production URL:** https://keeplosa.com (`www.keeplosa.com` redirects to it; also served at https://keeplo.vercel.app)
+- **DNS (GoDaddy):** `A @ 216.198.79.1`, `A @ 64.29.17.1`, `CNAME www keeplosa.com`
 - **Hosting:** Vercel project `keeplo`, framework preset Next.js, root directory `./`,
   default build (`next build`), install (`npm install`, which uses `package-lock.json`) and output settings.
 - **Workflow:** every push to `main` triggers a production deployment on Vercel.
@@ -106,8 +107,8 @@ Both are optional. Set them in Vercel → Project → Settings → Environment V
 
 | Variable | Purpose | When to set |
 | --- | --- | --- |
-| `SITE_URL` | Canonical, Open Graph and sitemap origin, e.g. `https://keeplo.com` | Once the custom domain is live |
-| `SITE_INDEXABLE` | `true` lets search engines index the site | Production only, together with `SITE_URL` |
+| `SITE_URL` | Canonical, Open Graph and sitemap origin. Production: `https://keeplosa.com` | Set in Vercel (Production) |
+| `SITE_INDEXABLE` | `true` lets search engines index the site. Production: `true` | Set in Vercel (Production) only |
 
 Without them the site still works, but every page is `noindex` and `robots.txt` blocks crawlers.
 
