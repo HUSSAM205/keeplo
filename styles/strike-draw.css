@@ -1,0 +1,27 @@
+/*
+ * Strike-through that draws across a struck heading line (About "فلسفتنا",
+ * Figma "Line 2 (strike draws on scroll)"). Client decision: it draws once,
+ * from the start of the line (right, in RTL) to its end, 600ms ease-out,
+ * right after the heading itself has revealed (its <RevealGroup> plays).
+ *
+ * Like the reveal (src/styles/motion.css), the line is only hidden while
+ * JavaScript runs and motion is allowed, so it is always visible otherwise.
+ * The element keeps its tilt in `rotate`; the draw uses `scale` only.
+ */
+
+.strike-draw {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-reveal-group] .strike-draw {
+    scale: 0 1;
+    transition: scale 600ms var(--ease-out-quad);
+    /* After the heading's own reveal has finished. */
+    transition-delay: calc(var(--reveal-order, 0) * var(--reveal-stagger) + var(--reveal-duration));
+  }
+
+  [data-js] [data-reveal-group][data-revealed] .strike-draw {
+    scale: 1 1;
+  }
+}

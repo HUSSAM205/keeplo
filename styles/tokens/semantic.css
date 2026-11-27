@@ -1,0 +1,59 @@
+/*
+ * Semantic colors (Light): role-based aliases of primitives
+ * Generated from Figma variables (file "keeplo"). Names and aliases mirror Figma exactly.
+ * Do not edit values by hand; update Figma and regenerate.
+ */
+
+:root {
+  --brand-primary: var(--navy-800);
+  --brand-secondary: var(--coral-500);
+  --brand-tertiary: var(--gold-300);
+  --status-error: var(--error-600);
+  --status-success: var(--success-600);
+  --text-primary: var(--navy-800);
+  --text-secondary: var(--navy-600);
+  --text-tertiary: var(--grey-500);
+  --text-disabled: var(--grey-400);
+  --text-brand: var(--coral-500);
+  --text-link: var(--coral-600);
+  --text-on-brand: var(--white);
+  --text-inverse: var(--white);
+  --text-inverse-secondary: var(--navy-100);
+  --text-error: var(--error-600);
+  --text-success: var(--success-600);
+  --text-inverse-muted: var(--navy-400);
+  --border-inverse: var(--navy-600);
+  --progress-track: var(--navy-600);
+  --progress-fill: var(--brand-tertiary);
+  --progress-upcoming: var(--navy-400);
+  --surface-primary: var(--white);
+  --surface-secondary: var(--grey-100);
+  --surface-brand: var(--brand-primary);
+  --border-subtle: var(--navy-100);
+  --border-strong: var(--grey-400);
+  --surface-subtle: var(--grey-50);
+  --surface-accent-gold: var(--gold-100);
+  --surface-accent-coral: var(--coral-200);
+  --surface-accent-navy: var(--navy-100);
+  --border-default: var(--grey-200);
+  --surface-brand-raised: var(--navy-700);
+  --surface-brand-highlight: var(--navy-600);
+  --surface-glass: rgb(252 252 252 / 0.7);
+  --pattern-tonal: rgb(28 52 106 / 0.3);
+  --pattern-accent: rgb(241 111 96 / 0.3);
+  --text-inverse-subtle: rgb(252 252 252 / 0.5);
+  --effect-shadow-soft: rgb(7 27 80 / 0.05);
+  --pattern-grid-line: rgb(7 27 80 / 0.03);
+  --pattern-grid-tile: rgb(255 255 255 / 0.01);
+  --pattern-coral-soft: rgb(240 112 90 / 0.1);
+  --pattern-coral-faint: rgb(240 112 90 / 0.05);
+  --surface-tint-coral: var(--coral-100);
+  --surface-tint-navy: var(--navy-100);
+  --surface-tint-gold: var(--gold-100);
+  --surface-tint-sky: var(--navy-50);
+  --border-brand-soft: var(--navy-300);
+  --surface-inverse-hover: rgb(252 252 252 / 0.1);
+  --surface-inverse-pressed: rgb(252 252 252 / 0.18);
+  --border-inverse-disabled: rgb(252 252 252 / 0.35);
+  --text-inverse-disabled: rgb(252 252 252 / 0.4);
+}

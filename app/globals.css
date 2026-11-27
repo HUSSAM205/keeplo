@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Design tokens generated from Figma (src/styles/tokens) */
+@import "../styles/tokens/primitives.css";
+@import "../styles/tokens/semantic.css";
+@import "../styles/tokens/ring.css";
+@import "../styles/tokens/typography.css";
+@import "../styles/tokens/theme.css";
+@import "../styles/typography-tablet.css";
+
+/* Hand-written foundations */
+@import "../styles/fonts.css";
+@import "../styles/layout.css";
+@import "../styles/motion.css";
+@import "../styles/closing-headline.css";
+@import "../styles/infinity-loop.css";
+@import "../styles/cta-pattern.css";
+@import "../styles/about-loop.css";
+@import "../styles/strike-draw.css";
+@import "../styles/goals-active.css";
+@import "../styles/keeplo-ring.css";
+
+@layer base {
+  body {
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    font-family: var(--font-stack-body);
+  }
+}

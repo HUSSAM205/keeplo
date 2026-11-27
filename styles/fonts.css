@@ -1,0 +1,30 @@
+/*
+ * Font stacks. The --font-family-* variables use Figma's names and are set on <html>
+ * by next/font (src/lib/fonts.ts). Change typefaces there, not here.
+ */
+
+/*
+ * English words use the English font everywhere (client request): it comes
+ * first in the body and display stacks and only covers Latin characters, so
+ * Arabic falls through to the Arabic font. In display text, Thmanyah's
+ * digits and punctuation come first (--font-family-display-symbols), so only
+ * English letters change. Logos and the riyal sign keep the pure display
+ * face (--font-stack-display-pure): Thmanyah draws "ر.س" as the riyal symbol
+ * through a ligature, which only forms when all three characters come from
+ * the same font.
+ */
+:root {
+  --font-stack-display: var(--font-family-display-symbols), var(--font-family-english), var(--font-family-display, serif), serif;
+  --font-stack-display-pure: var(--font-family-display, serif), serif;
+  --font-stack-body: var(--font-family-english), var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  --font-stack-english: var(--font-family-english), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* font-display, font-body, font-english (font-sans = body, the site default) */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-stack-body);
+  --font-display: var(--font-stack-display);
+  --font-body: var(--font-stack-body);
+  --font-english: var(--font-stack-english);
+}

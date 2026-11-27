@@ -1,0 +1,32 @@
+/*
+ * Motion foundations.
+ *
+ * Scroll reveal, used by <RevealGroup> (src/components/motion/Reveal.tsx):
+ * items marked [data-reveal] fade in and rise 24px, 420ms ease-out, 100ms
+ * apart (--reveal-order), once their group is in view. Items are hidden only
+ * when JavaScript is running (<html data-js>, set by the root layout) and the
+ * visitor hasn't asked for reduced motion, so content is never lost.
+ */
+
+:root {
+  --reveal-distance: var(--spacing-xl); /* 24px */
+  --reveal-duration: 420ms;
+  --reveal-stagger: 100ms;
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-reveal-group] [data-reveal] {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+    transition:
+      opacity var(--reveal-duration) var(--ease-out-quad),
+      translate var(--reveal-duration) var(--ease-out-quad);
+    transition-delay: calc(var(--reveal-order, 0) * var(--reveal-stagger));
+  }
+
+  [data-js] [data-reveal-group][data-revealed] [data-reveal] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

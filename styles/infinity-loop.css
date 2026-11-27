@@ -1,0 +1,59 @@
+/*
+ * Keep–Loop infinity graphic motion (src/components/home/InfinityLoop.tsx),
+ * from the Figma Motion timeline (4s, looping):
+ *   - Flow highlight: path trim moves a segment 15% of the loop long one full
+ *     lap, linear. Here: a dash on a pathLength of 100; its offset is animated
+ *     in the SVG (SMIL) so it shares a clock with the arrowhead.
+ *   - Arrowhead: follows the curve at the segment's tip (SVG animateMotion).
+ *   - Keeplo pill: scale 1 -> 1.08 -> 1, ease-in-out.
+ * With reduced motion the static frame shows: the full gold loop, the arrow
+ * in its Figma position, and a still pill.
+ */
+
+.infinity-loop-flow {
+  /* Figma: drop shadow, radius 8, gold-300 at 80%. */
+  filter: drop-shadow(0 0 4px rgb(244 206 120 / 0.8));
+}
+
+.infinity-loop-arrow-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .infinity-loop-flow {
+    stroke-dasharray: 15 85;
+  }
+
+  .infinity-loop-pill {
+    animation: infinity-loop-pill 4s infinite;
+  }
+
+  /* Off-screen (set by InfinityLoop): stop the pill with the SVG clock. */
+  .infinity-loop[data-paused] .infinity-loop-pill {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-loop-arrow-moving {
+    display: none;
+  }
+
+  .infinity-loop-arrow-static {
+    display: inline;
+  }
+}
+
+@keyframes infinity-loop-pill {
+  0% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+  50% {
+    scale: 1.08;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}

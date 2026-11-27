@@ -1,0 +1,49 @@
+/*
+ * Layout: page container and column grid, from the Figma grid styles.
+ *   mobile (Figma)  4 columns, 16px gutter, 16px margin
+ *   tablet (derived) 8 columns, 24px gutter, 32px margin   (48rem / 768px and up)
+ *   web (Figma)     12 columns, 24px gutter, 96px margin   (reached at 1440px)
+ * Between 1024px and 1440px the side margin grows fluidly from 32px to 96px
+ * so the layout doesn't jump at the breakpoint.
+ */
+
+:root {
+  --layout-max-width: 1440px;
+  --layout-columns: 4;
+  --layout-gutter: var(--spacing-md);
+  --layout-margin: var(--spacing-md);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --layout-columns: 8;
+    --layout-gutter: var(--spacing-xl);
+    --layout-margin: var(--spacing-2xl);
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --layout-columns: 12;
+    --layout-margin: clamp(
+      var(--spacing-2xl),
+      calc(var(--spacing-2xl) + (100vw - 64rem) * 64 / 416),
+      var(--spacing-7xl)
+    );
+  }
+}
+
+/* Centered page container with the grid's side margins. */
+@utility layout-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
+}
+
+/* Column grid matching the Figma layout grid; place children with col-span-*. */
+@utility layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-gutter);
+}

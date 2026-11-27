@@ -1,0 +1,42 @@
+/*
+ * Keeplo Ring colors (Light): product aliases of semantic tokens
+ * Generated from Figma variables (file "keeplo"). Names and aliases mirror Figma exactly.
+ * Do not edit values by hand; update Figma and regenerate.
+ */
+
+:root {
+  --ring-brand-primary: var(--brand-primary);
+  --ring-brand-accent: var(--brand-secondary);
+  --ring-brand-highlight: var(--brand-tertiary);
+  --ring-surface-page: var(--surface-primary);
+  --ring-surface-card: #F2F2F2;
+  --ring-surface-subtle: var(--surface-subtle);
+  --ring-surface-muted: var(--surface-secondary);
+  --ring-surface-accent-soft: var(--surface-tint-coral);
+  --ring-surface-highlight-soft: var(--surface-tint-gold);
+  --ring-surface-inverse: var(--surface-brand);
+  --ring-surface-inverse-raised: var(--surface-brand-raised);
+  --ring-surface-inverse-highlight: var(--surface-brand-highlight);
+  --ring-action-primary: var(--brand-secondary);
+  --ring-text-primary: var(--text-primary);
+  --ring-text-secondary: var(--text-secondary);
+  --ring-text-tertiary: var(--text-tertiary);
+  --ring-text-disabled: var(--text-disabled);
+  --ring-text-brand: var(--text-brand);
+  --ring-text-link: var(--text-link);
+  --ring-text-inverse: var(--text-inverse);
+  --ring-text-inverse-secondary: var(--text-inverse-secondary);
+  --ring-text-inverse-muted: var(--text-inverse-muted);
+  --ring-border-default: var(--border-default);
+  --ring-border-subtle: var(--grey-100);
+  --ring-border-strong: var(--border-strong);
+  --ring-border-emphasis: var(--brand-primary);
+  --ring-border-inverse: var(--border-inverse);
+  --ring-illustration-line: var(--navy-200);
+  --ring-effect-shadow: var(--effect-shadow-soft);
+  --ring-device-body: var(--grey-900);
+  --ring-device-bezel: var(--grey-800);
+  --ring-device-face: var(--black);
+  --ring-device-rim: var(--grey-700);
+  --ring-device-lamp-off: var(--grey-600);
+}

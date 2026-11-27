@@ -1,0 +1,740 @@
+/*
+ * Typography: responsive sizes, weights and Figma text styles
+ * Generated from Figma variables (file "keeplo"). Names and aliases mirror Figma exactly.
+ * Do not edit values by hand; update Figma and regenerate.
+ * Exception: the display xl / lg / md line heights are raised to ~1.4 at the
+ * client's request (marked "client override"); update Figma to match, or keep
+ * these values when regenerating.
+ */
+
+/* Mobile mode (default) */
+:root {
+  --font-size-display-2xl: 2.25rem /* 36px */;
+  --line-height-display-2xl: 2.875rem /* 46px */;
+  --font-size-display-xl: 2.5rem /* 40px */;
+  --line-height-display-xl: 3.5rem /* 56px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 42px, now 46px) */
+  --font-size-display-lg: 2rem /* 32px */;
+  --line-height-display-lg: 2.875rem /* 46px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 42px) */
+  --font-size-display-md: 1.75rem /* 28px */;
+  --line-height-display-md: 2.5rem /* 40px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 38px) */
+  --font-size-display-sm: 1.5rem /* 24px */;
+  --line-height-display-sm: 2.125rem /* 34px */;
+  --font-size-display-xs: 1.25rem /* 20px */;
+  --line-height-display-xs: 1.875rem /* 30px */;
+  --font-size-body-xl: 1.125rem /* 18px */;
+  --line-height-body-xl: 1.875rem /* 30px */;
+  --font-size-body-lg: 1rem /* 16px */;
+  --line-height-body-lg: 1.75rem /* 28px */;
+  --font-size-body-md: 0.875rem /* 14px */;
+  --line-height-body-md: 1.5rem /* 24px */;
+  --font-size-body-sm: 0.875rem /* 14px */;
+  --line-height-body-sm: 1.5rem /* 24px */;
+  --font-size-body-xs: 0.75rem /* 12px */;
+  --line-height-body-xs: 1.25rem /* 20px */;
+  --font-weight-display-light: 300 /* Light */;
+  --font-weight-display-regular: 400 /* Regular */;
+  --font-weight-display-medium: 500 /* Medium */;
+  --font-weight-display-bold: 700 /* Bold */;
+  --font-weight-body-light: 300 /* Light */;
+  --font-weight-body-regular: 400 /* Regular */;
+  --font-weight-body-medium: 500 /* Medium */;
+  --font-weight-body-semibold: 600 /* SemiBold */;
+  --font-weight-body-bold: 700 /* Bold */;
+  --font-weight-english-regular: 400 /* Regular */;
+  --font-weight-english-medium: 500 /* Medium */;
+  --font-weight-english-semibold: 600 /* SemiBold */;
+  --font-size-english-heading-lg: 1.75rem /* 28px */;
+  --line-height-english-heading-lg: 2.25rem /* 36px */;
+  --font-size-english-heading-md: 1.375rem /* 22px */;
+  --line-height-english-heading-md: 1.875rem /* 30px */;
+  --font-size-english-heading-sm: 1.125rem /* 18px */;
+  --line-height-english-heading-sm: 1.625rem /* 26px */;
+  --font-size-english-body-lg: 1.125rem /* 18px */;
+  --line-height-english-body-lg: 1.75rem /* 28px */;
+  --font-size-english-body-md: 1rem /* 16px */;
+  --line-height-english-body-md: 1.5rem /* 24px */;
+  --font-size-english-body-sm: 0.875rem /* 14px */;
+  --line-height-english-body-sm: 1.25rem /* 20px */;
+  --font-size-english-caption: 0.75rem /* 12px */;
+  --line-height-english-caption: 1rem /* 16px */;
+  --font-weight-button: var(--font-weight-display-medium);
+  --font-size-button-lg: 1.125rem /* 18px */;
+  --line-height-button-lg: 1.75rem /* 28px */;
+  --font-size-button-md: 1rem /* 16px */;
+  --line-height-button-md: 1.5rem /* 24px */;
+  --font-size-button-sm: 0.875rem /* 14px */;
+  --line-height-button-sm: 1.25rem /* 20px */;
+  --font-size-display-numeral: 4rem /* 64px */;
+  --line-height-display-numeral: 4rem /* 64px */;
+  --font-size-display-hero: 2.75rem /* 44px */;
+  --line-height-display-hero: 3.375rem /* 54px */;
+  --font-size-display-3xl: 2.5rem /* 40px */;
+  --line-height-display-3xl: 3rem /* 48px */;
+}
+
+/* Desktop mode, from Tailwind's lg breakpoint (64rem / 1024px). Only values that differ are listed. */
+@media (width >= 64rem) {
+  :root {
+    --font-size-display-2xl: 4.5rem /* 72px */;
+    --line-height-display-2xl: 5.1875rem /* 83px */;
+    --font-size-display-xl: 3.75rem /* 60px */;
+    --line-height-display-xl: 5.25rem /* 84px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 72px) */
+    --font-size-display-lg: 3rem /* 48px */;
+    --line-height-display-lg: 4.25rem /* 68px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 60px) */
+    --font-size-display-md: 2.5rem /* 40px */;
+    --line-height-display-md: 3.5rem /* 56px */; /* client override: Arabic display titles need ~1.4 line height (Figma value was 52px) */
+    --font-size-display-sm: 2rem /* 32px */;
+    --line-height-display-sm: 2.75rem /* 44px */;
+    --font-size-display-xs: 1.75rem /* 28px */;
+    --line-height-display-xs: 2.5rem /* 40px */;
+    --font-size-body-xl: 1.25rem /* 20px */;
+    --line-height-body-xl: 2rem /* 32px */;
+    --font-size-body-lg: 1.125rem /* 18px */;
+    --line-height-body-lg: 1.875rem /* 30px */;
+    --font-size-body-md: 1rem /* 16px */;
+    --line-height-body-md: 1.75rem /* 28px */;
+    --font-size-english-heading-lg: 2.5rem /* 40px */;
+    --line-height-english-heading-lg: 3rem /* 48px */;
+    --font-size-english-heading-md: 1.5rem /* 24px */;
+    --line-height-english-heading-md: 2rem /* 32px */;
+    --font-size-english-heading-sm: 1.25rem /* 20px */;
+    --line-height-english-heading-sm: 1.75rem /* 28px */;
+    --font-weight-button: var(--font-weight-display-bold);
+    --font-size-display-numeral: 6.5rem /* 104px */;
+    --line-height-display-numeral: 6.5rem /* 104px */;
+    --font-size-display-hero: 7.5rem /* 120px */;
+    --line-height-display-hero: 8.5rem /* 136px */;
+    --font-size-display-3xl: 6rem /* 96px */;
+    --line-height-display-3xl: 6.875rem /* 110px */;
+  }
+}
+
+/* Font-size tokens -> Tailwind utilities: text-display-2xl, text-body-md, text-button-lg, ... */
+@theme inline {
+  --text-*: initial;
+  --text-display-2xl: var(--font-size-display-2xl);
+  --text-display-2xl--line-height: var(--line-height-display-2xl);
+  --text-display-xl: var(--font-size-display-xl);
+  --text-display-xl--line-height: var(--line-height-display-xl);
+  --text-display-lg: var(--font-size-display-lg);
+  --text-display-lg--line-height: var(--line-height-display-lg);
+  --text-display-md: var(--font-size-display-md);
+  --text-display-md--line-height: var(--line-height-display-md);
+  --text-display-sm: var(--font-size-display-sm);
+  --text-display-sm--line-height: var(--line-height-display-sm);
+  --text-display-xs: var(--font-size-display-xs);
+  --text-display-xs--line-height: var(--line-height-display-xs);
+  --text-body-xl: var(--font-size-body-xl);
+  --text-body-xl--line-height: var(--line-height-body-xl);
+  --text-body-lg: var(--font-size-body-lg);
+  --text-body-lg--line-height: var(--line-height-body-lg);
+  --text-body-md: var(--font-size-body-md);
+  --text-body-md--line-height: var(--line-height-body-md);
+  --text-body-sm: var(--font-size-body-sm);
+  --text-body-sm--line-height: var(--line-height-body-sm);
+  --text-body-xs: var(--font-size-body-xs);
+  --text-body-xs--line-height: var(--line-height-body-xs);
+  --text-english-heading-lg: var(--font-size-english-heading-lg);
+  --text-english-heading-lg--line-height: var(--line-height-english-heading-lg);
+  --text-english-heading-md: var(--font-size-english-heading-md);
+  --text-english-heading-md--line-height: var(--line-height-english-heading-md);
+  --text-english-heading-sm: var(--font-size-english-heading-sm);
+  --text-english-heading-sm--line-height: var(--line-height-english-heading-sm);
+  --text-english-body-lg: var(--font-size-english-body-lg);
+  --text-english-body-lg--line-height: var(--line-height-english-body-lg);
+  --text-english-body-md: var(--font-size-english-body-md);
+  --text-english-body-md--line-height: var(--line-height-english-body-md);
+  --text-english-body-sm: var(--font-size-english-body-sm);
+  --text-english-body-sm--line-height: var(--line-height-english-body-sm);
+  --text-english-caption: var(--font-size-english-caption);
+  --text-english-caption--line-height: var(--line-height-english-caption);
+  --text-button-lg: var(--font-size-button-lg);
+  --text-button-lg--line-height: var(--line-height-button-lg);
+  --text-button-md: var(--font-size-button-md);
+  --text-button-md--line-height: var(--line-height-button-md);
+  --text-button-sm: var(--font-size-button-sm);
+  --text-button-sm--line-height: var(--line-height-button-sm);
+  --text-display-numeral: var(--font-size-display-numeral);
+  --text-display-numeral--line-height: var(--line-height-display-numeral);
+  --text-display-hero: var(--font-size-display-hero);
+  --text-display-hero--line-height: var(--line-height-display-hero);
+  --text-display-3xl: var(--font-size-display-3xl);
+  --text-display-3xl--line-height: var(--line-height-display-3xl);
+}
+
+/* Figma text styles -> composite utilities (family, size, line height, weight, tracking) */
+/* Display/2xl/light */
+@utility type-display-2xl-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-2xl);
+  line-height: var(--line-height-display-2xl);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/2xl/regular */
+@utility type-display-2xl-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-2xl);
+  line-height: var(--line-height-display-2xl);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/2xl/medium */
+@utility type-display-2xl-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-2xl);
+  line-height: var(--line-height-display-2xl);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/2xl/bold */
+@utility type-display-2xl-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-2xl);
+  line-height: var(--line-height-display-2xl);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/xl/light */
+@utility type-display-xl-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--line-height-display-xl);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/xl/regular */
+@utility type-display-xl-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--line-height-display-xl);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/xl/medium */
+@utility type-display-xl-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--line-height-display-xl);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/xl/bold */
+@utility type-display-xl-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xl);
+  line-height: var(--line-height-display-xl);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/lg/light */
+@utility type-display-lg-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display-lg);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/lg/regular */
+@utility type-display-lg-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display-lg);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/lg/medium */
+@utility type-display-lg-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display-lg);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/lg/bold */
+@utility type-display-lg-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display-lg);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/md/light */
+@utility type-display-md-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-md);
+  line-height: var(--line-height-display-md);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/md/regular */
+@utility type-display-md-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-md);
+  line-height: var(--line-height-display-md);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/md/medium */
+@utility type-display-md-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-md);
+  line-height: var(--line-height-display-md);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/md/bold */
+@utility type-display-md-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-md);
+  line-height: var(--line-height-display-md);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/sm/light */
+@utility type-display-sm-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-sm);
+  line-height: var(--line-height-display-sm);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/sm/regular */
+@utility type-display-sm-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-sm);
+  line-height: var(--line-height-display-sm);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/sm/medium */
+@utility type-display-sm-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-sm);
+  line-height: var(--line-height-display-sm);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/sm/bold */
+@utility type-display-sm-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-sm);
+  line-height: var(--line-height-display-sm);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/xs/light */
+@utility type-display-xs-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xs);
+  line-height: var(--line-height-display-xs);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/xs/regular */
+@utility type-display-xs-regular {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xs);
+  line-height: var(--line-height-display-xs);
+  font-weight: var(--font-weight-display-regular);
+  letter-spacing: 0;
+}
+
+/* Display/xs/medium */
+@utility type-display-xs-medium {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xs);
+  line-height: var(--line-height-display-xs);
+  font-weight: var(--font-weight-display-medium);
+  letter-spacing: 0;
+}
+
+/* Display/xs/bold */
+@utility type-display-xs-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-xs);
+  line-height: var(--line-height-display-xs);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/hero/bold */
+@utility type-display-hero-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-hero);
+  line-height: var(--line-height-display-hero);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/hero/light */
+@utility type-display-hero-light {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-hero);
+  line-height: var(--line-height-display-hero);
+  font-weight: var(--font-weight-display-light);
+  letter-spacing: 0;
+}
+
+/* Display/3xl/bold */
+@utility type-display-3xl-bold {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-display-3xl);
+  line-height: var(--line-height-display-3xl);
+  font-weight: var(--font-weight-display-bold);
+  letter-spacing: 0;
+}
+
+/* Display/numeral/bold */
+@utility type-display-numeral-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-display-numeral);
+  line-height: var(--line-height-display-numeral);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* Body/xl/light */
+@utility type-body-xl-light {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xl);
+  line-height: var(--line-height-body-xl);
+  font-weight: var(--font-weight-body-light);
+  letter-spacing: 0;
+}
+
+/* Body/xl/regular */
+@utility type-body-xl-regular {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xl);
+  line-height: var(--line-height-body-xl);
+  font-weight: var(--font-weight-body-regular);
+  letter-spacing: 0;
+}
+
+/* Body/xl/medium */
+@utility type-body-xl-medium {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xl);
+  line-height: var(--line-height-body-xl);
+  font-weight: var(--font-weight-body-medium);
+  letter-spacing: 0;
+}
+
+/* Body/xl/semibold */
+@utility type-body-xl-semibold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xl);
+  line-height: var(--line-height-body-xl);
+  font-weight: var(--font-weight-body-semibold);
+  letter-spacing: 0;
+}
+
+/* Body/xl/bold */
+@utility type-body-xl-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xl);
+  line-height: var(--line-height-body-xl);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* Body/lg/light */
+@utility type-body-lg-light {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-body-light);
+  letter-spacing: 0;
+}
+
+/* Body/lg/regular */
+@utility type-body-lg-regular {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-body-regular);
+  letter-spacing: 0;
+}
+
+/* Body/lg/medium */
+@utility type-body-lg-medium {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-body-medium);
+  letter-spacing: 0;
+}
+
+/* Body/lg/semibold */
+@utility type-body-lg-semibold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-body-semibold);
+  letter-spacing: 0;
+}
+
+/* Body/lg/bold */
+@utility type-body-lg-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* Body/md/light */
+@utility type-body-md-light {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-body-light);
+  letter-spacing: 0;
+}
+
+/* Body/md/regular */
+@utility type-body-md-regular {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-body-regular);
+  letter-spacing: 0;
+}
+
+/* Body/md/medium */
+@utility type-body-md-medium {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-body-medium);
+  letter-spacing: 0;
+}
+
+/* Body/md/semibold */
+@utility type-body-md-semibold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-body-semibold);
+  letter-spacing: 0;
+}
+
+/* Body/md/bold */
+@utility type-body-md-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* Body/sm/light */
+@utility type-body-sm-light {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-body-light);
+  letter-spacing: 0;
+}
+
+/* Body/sm/regular */
+@utility type-body-sm-regular {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-body-regular);
+  letter-spacing: 0;
+}
+
+/* Body/sm/medium */
+@utility type-body-sm-medium {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-body-medium);
+  letter-spacing: 0;
+}
+
+/* Body/sm/semibold */
+@utility type-body-sm-semibold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-body-semibold);
+  letter-spacing: 0;
+}
+
+/* Body/sm/bold */
+@utility type-body-sm-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* Body/xs/light */
+@utility type-body-xs-light {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+  font-weight: var(--font-weight-body-light);
+  letter-spacing: 0;
+}
+
+/* Body/xs/regular */
+@utility type-body-xs-regular {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+  font-weight: var(--font-weight-body-regular);
+  letter-spacing: 0;
+}
+
+/* Body/xs/medium */
+@utility type-body-xs-medium {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+  font-weight: var(--font-weight-body-medium);
+  letter-spacing: 0;
+}
+
+/* Body/xs/semibold */
+@utility type-body-xs-semibold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+  font-weight: var(--font-weight-body-semibold);
+  letter-spacing: 0;
+}
+
+/* Body/xs/bold */
+@utility type-body-xs-bold {
+  font-family: var(--font-stack-body);
+  font-size: var(--font-size-body-xs);
+  line-height: var(--line-height-body-xs);
+  font-weight: var(--font-weight-body-bold);
+  letter-spacing: 0;
+}
+
+/* English/Heading/lg */
+@utility type-english-heading-lg {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-heading-lg);
+  line-height: var(--line-height-english-heading-lg);
+  font-weight: var(--font-weight-english-semibold);
+  letter-spacing: 0;
+}
+
+/* English/Heading/md */
+@utility type-english-heading-md {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-heading-md);
+  line-height: var(--line-height-english-heading-md);
+  font-weight: var(--font-weight-english-semibold);
+  letter-spacing: 0;
+}
+
+/* English/Heading/sm */
+@utility type-english-heading-sm {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-heading-sm);
+  line-height: var(--line-height-english-heading-sm);
+  font-weight: var(--font-weight-english-semibold);
+  letter-spacing: 0;
+}
+
+/* English/Body/lg */
+@utility type-english-body-lg {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-body-lg);
+  line-height: var(--line-height-english-body-lg);
+  font-weight: var(--font-weight-english-regular);
+  letter-spacing: 0;
+}
+
+/* English/Body/md */
+@utility type-english-body-md {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-body-md);
+  line-height: var(--line-height-english-body-md);
+  font-weight: var(--font-weight-english-regular);
+  letter-spacing: 0;
+}
+
+/* English/Body/sm */
+@utility type-english-body-sm {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-body-sm);
+  line-height: var(--line-height-english-body-sm);
+  font-weight: var(--font-weight-english-regular);
+  letter-spacing: 0;
+}
+
+/* English/Caption */
+@utility type-english-caption {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-caption);
+  line-height: var(--line-height-english-caption);
+  font-weight: var(--font-weight-english-medium);
+  letter-spacing: 0;
+}
+
+/* English/Caption/Spaced */
+@utility type-english-caption-spaced {
+  font-family: var(--font-stack-english);
+  font-size: var(--font-size-english-caption);
+  line-height: var(--line-height-english-caption);
+  font-weight: var(--font-weight-english-medium);
+  letter-spacing: 0.4em /* 40% */;
+}
+
+/* Button/lg */
+@utility type-button-lg {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-button-lg);
+  line-height: var(--line-height-button-lg);
+  font-weight: var(--font-weight-button);
+  letter-spacing: 0;
+}
+
+/* Button/md */
+@utility type-button-md {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-button-md);
+  line-height: var(--line-height-button-md);
+  font-weight: var(--font-weight-button);
+  letter-spacing: 0;
+}
+
+/* Button/sm */
+@utility type-button-sm {
+  font-family: var(--font-stack-display);
+  font-size: var(--font-size-button-sm);
+  line-height: var(--line-height-button-sm);
+  font-weight: var(--font-weight-button);
+  letter-spacing: 0;
+}

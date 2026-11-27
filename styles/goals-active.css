@@ -1,0 +1,33 @@
+/*
+ * About "أهدافنا" active goal (src/components/about/AboutGoals.tsx).
+ * The active goal follows the scroll (client decision). When it changes, the
+ * colours (number, title, text) and the coral progress bar's width and colour
+ * ease over 300ms, as in the Figma motion spec. Instant with reduced motion.
+ */
+
+.goal-item * {
+  transition: color 300ms var(--ease-out-quad);
+}
+
+/* Keeps the colour change on the reveal items; beats the reveal rule in motion.css. */
+[data-js] [data-reveal-group].goal-item [data-reveal] {
+  transition:
+    opacity var(--reveal-duration) var(--ease-out-quad),
+    translate var(--reveal-duration) var(--ease-out-quad),
+    color 300ms var(--ease-out-quad);
+  transition-delay: calc(var(--reveal-order, 0) * var(--reveal-stagger)), calc(var(--reveal-order, 0) * var(--reveal-stagger)), 0s;
+}
+
+.goal-progress-bar {
+  transition:
+    width 300ms var(--ease-out-quad),
+    background-color 300ms var(--ease-out-quad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-item *,
+  [data-js] [data-reveal-group].goal-item [data-reveal],
+  .goal-progress-bar {
+    transition: none;
+  }
+}

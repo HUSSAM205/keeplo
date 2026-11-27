@@ -1,0 +1,37 @@
+/*
+ * CTA card background shapes (src/components/sections/Cta.tsx).
+ *
+ * 1. Fade in: when the card's reveal group plays, the shapes fade in in four
+ *    waves (Figma "Reveal / CTA" steps, 0.3s ease-out each, ~90ms apart).
+ *    Like the shared reveal, they only start hidden when JavaScript runs.
+ * 2. Float: each shape moves up to 6px, turns up to ±8deg and breathes a little
+ *    (scale 1.08), softly (ease-in-out, 5–8s per cycle, staggered), using
+ *    `transform` so it doesn't clash with the reveal. Values come from --drift-*.
+ * Reduced motion: shapes are simply shown, still.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-shape {
+    animation: cta-drift var(--drift-duration, 6s) ease-in-out var(--drift-delay, 0s) infinite;
+  }
+
+  [data-js] [data-reveal-group] .cta-shape {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+    transition-delay: calc(var(--wave, 0) * 90ms);
+  }
+
+  [data-js] [data-reveal-group][data-revealed] .cta-shape {
+    opacity: 1;
+  }
+}
+
+@keyframes cta-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(var(--drift-x, 6px), var(--drift-y, -6px)) rotate(var(--drift-rotate, 6deg)) scale(1.08);
+  }
+}

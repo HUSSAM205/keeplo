@@ -1,0 +1,85 @@
+/*
+ * "Closing Distance Headline" (Figma component, variants Far -> Close).
+ * Prototype: after 0.6s the kashida between "نـ" and "ـقرّب المسافة"
+ * shrinks away with Smart Animate, 1.5s ease-in-and-out. At the client's
+ * request the site waits a little longer (1.2s) and closes more slowly (2.2s).
+ *
+ * Measurements are in em so the effect scales with the Display/2xl size
+ * (72px desktop, 36px mobile). From the Figma variants at 72px:
+ *   Far:   kashida 587px wide (8.15em), the second part overlaps it by 42px (0.58em)
+ *   Close: kashida 0 and transparent, the two parts overlap by 18px (0.25em,
+ *         split as 0.03em + 0.22em below)
+ * The kashida never grows past the space left on the line, so the Far state
+ * fits narrow screens.
+ *
+ * Used by src/components/home/Hero.tsx. (Kept global: the project's
+ * Turbopack CSS rule doesn't support CSS Modules.)
+ *
+ * Base styles are the Close state, so the headline reads correctly without
+ * animation (reduced motion) and the keyframes only add the Far start.
+ */
+
+.closing-headline-line {
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.closing-headline-start,
+.closing-headline-end {
+  flex: none;
+}
+
+/* The visible letters and the kashida are generated content, so the <h1>
+ * holds the headline text only once (see Hero.tsx). */
+.closing-headline-start::before,
+.closing-headline-end::before {
+  content: attr(data-text);
+}
+
+.closing-headline-kashida::before {
+  /* 64 tatweels: more than the widest Far state needs; the span clips it. */
+  content: "ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ";
+}
+
+.closing-headline-start {
+  margin-inline-end: -0.03em;
+}
+
+.closing-headline-kashida {
+  --far-width: min(8.15em, max(0px, calc(100cqw - 6.3em)));
+  display: block;
+  flex: none;
+  overflow: hidden;
+  width: 0;
+  opacity: 0;
+}
+
+.closing-headline-end {
+  margin-inline-start: -0.22em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing-headline-kashida {
+    animation: closing-headline-kashida 2.2s cubic-bezier(0.42, 0, 0.58, 1) 1.2s both;
+  }
+
+  .closing-headline-end {
+    animation: closing-headline-end 2.2s cubic-bezier(0.42, 0, 0.58, 1) 1.2s both;
+  }
+}
+
+@keyframes closing-headline-kashida {
+  from {
+    width: var(--far-width);
+    opacity: 1;
+  }
+}
+
+@keyframes closing-headline-end {
+  from {
+    margin-inline-start: -0.58em;
+  }
+}

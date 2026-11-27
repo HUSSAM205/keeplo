@@ -1,0 +1,203 @@
+/*
+ * Tailwind theme: maps Figma tokens to utilities
+ * Generated from Figma variables (file "keeplo"). Names and aliases mirror Figma exactly.
+ * Do not edit values by hand; update Figma and regenerate.
+ */
+
+/* Spacing (px, as in Figma) -> p-md, gap-xl, m-2xs, ...
+ * Note: these names also drive sizing utilities, so w-md / max-w-md = 16px (Figma spacing/md),
+ * not Tailwind's container presets. Tailwind's numeric scale (p-4, w-6, ...) stays available. */
+@theme static {
+  --spacing-none: 0px;
+  --spacing-3xs: 2px;
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 80px;
+  --spacing-7xl: 96px;
+  --spacing-8xl: 120px;
+}
+
+/* Radius -> rounded-sm, rounded-xl, rounded-full, ... (replaces Tailwind's default radius scale) */
+@theme static {
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --radius-3xl: 32px;
+}
+
+/* Layout values from the Figma Spacing collection */
+:root {
+  --layout-sticky-offset: 120px;
+}
+
+/* Colors (replaces Tailwind's default palette): bg-brand-primary, text-text-secondary, border-border-subtle,
+ * bg-navy-800, bg-ring-surface-card, ... */
+@theme inline {
+  --color-*: initial;
+  /* Primitives */
+  --color-navy-50: var(--navy-50);
+  --color-navy-100: var(--navy-100);
+  --color-navy-200: var(--navy-200);
+  --color-navy-300: var(--navy-300);
+  --color-navy-400: var(--navy-400);
+  --color-navy-500: var(--navy-500);
+  --color-navy-600: var(--navy-600);
+  --color-navy-700: var(--navy-700);
+  --color-navy-800: var(--navy-800);
+  --color-navy-900: var(--navy-900);
+  --color-coral-50: var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-200: var(--coral-200);
+  --color-coral-300: var(--coral-300);
+  --color-coral-400: var(--coral-400);
+  --color-coral-500: var(--coral-500);
+  --color-coral-600: var(--coral-600);
+  --color-coral-700: var(--coral-700);
+  --color-coral-800: var(--coral-800);
+  --color-coral-900: var(--coral-900);
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
+  --color-error-50: var(--error-50);
+  --color-error-100: var(--error-100);
+  --color-error-200: var(--error-200);
+  --color-error-300: var(--error-300);
+  --color-error-400: var(--error-400);
+  --color-error-500: var(--error-500);
+  --color-error-600: var(--error-600);
+  --color-error-700: var(--error-700);
+  --color-error-800: var(--error-800);
+  --color-error-900: var(--error-900);
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-300: var(--success-300);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-800: var(--success-800);
+  --color-success-900: var(--success-900);
+  --color-grey-50: var(--grey-50);
+  --color-grey-100: var(--grey-100);
+  --color-grey-200: var(--grey-200);
+  --color-grey-300: var(--grey-300);
+  --color-grey-400: var(--grey-400);
+  --color-grey-500: var(--grey-500);
+  --color-grey-600: var(--grey-600);
+  --color-grey-700: var(--grey-700);
+  --color-grey-800: var(--grey-800);
+  --color-grey-900: var(--grey-900);
+  --color-black: var(--black);
+  --color-white: var(--white);
+
+  /* semantic */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-tertiary: var(--brand-tertiary);
+  --color-status-error: var(--status-error);
+  --color-status-success: var(--status-success);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-brand: var(--text-brand);
+  --color-text-link: var(--text-link);
+  --color-text-on-brand: var(--text-on-brand);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-secondary: var(--text-inverse-secondary);
+  --color-text-error: var(--text-error);
+  --color-text-success: var(--text-success);
+  --color-text-inverse-muted: var(--text-inverse-muted);
+  --color-border-inverse: var(--border-inverse);
+  --color-progress-track: var(--progress-track);
+  --color-progress-fill: var(--progress-fill);
+  --color-progress-upcoming: var(--progress-upcoming);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-brand: var(--surface-brand);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-accent-gold: var(--surface-accent-gold);
+  --color-surface-accent-coral: var(--surface-accent-coral);
+  --color-surface-accent-navy: var(--surface-accent-navy);
+  --color-border-default: var(--border-default);
+  --color-surface-brand-raised: var(--surface-brand-raised);
+  --color-surface-brand-highlight: var(--surface-brand-highlight);
+  --color-surface-glass: var(--surface-glass);
+  --color-pattern-tonal: var(--pattern-tonal);
+  --color-pattern-accent: var(--pattern-accent);
+  --color-text-inverse-subtle: var(--text-inverse-subtle);
+  --color-effect-shadow-soft: var(--effect-shadow-soft);
+  --color-pattern-grid-line: var(--pattern-grid-line);
+  --color-pattern-grid-tile: var(--pattern-grid-tile);
+  --color-pattern-coral-soft: var(--pattern-coral-soft);
+  --color-pattern-coral-faint: var(--pattern-coral-faint);
+  --color-surface-tint-coral: var(--surface-tint-coral);
+  --color-surface-tint-navy: var(--surface-tint-navy);
+  --color-surface-tint-gold: var(--surface-tint-gold);
+  --color-surface-tint-sky: var(--surface-tint-sky);
+  --color-border-brand-soft: var(--border-brand-soft);
+  --color-surface-inverse-hover: var(--surface-inverse-hover);
+  --color-surface-inverse-pressed: var(--surface-inverse-pressed);
+  --color-border-inverse-disabled: var(--border-inverse-disabled);
+  --color-text-inverse-disabled: var(--text-inverse-disabled);
+
+  /* Keeplo Ring */
+  --color-ring-brand-primary: var(--ring-brand-primary);
+  --color-ring-brand-accent: var(--ring-brand-accent);
+  --color-ring-brand-highlight: var(--ring-brand-highlight);
+  --color-ring-surface-page: var(--ring-surface-page);
+  --color-ring-surface-card: var(--ring-surface-card);
+  --color-ring-surface-subtle: var(--ring-surface-subtle);
+  --color-ring-surface-muted: var(--ring-surface-muted);
+  --color-ring-surface-accent-soft: var(--ring-surface-accent-soft);
+  --color-ring-surface-highlight-soft: var(--ring-surface-highlight-soft);
+  --color-ring-surface-inverse: var(--ring-surface-inverse);
+  --color-ring-surface-inverse-raised: var(--ring-surface-inverse-raised);
+  --color-ring-surface-inverse-highlight: var(--ring-surface-inverse-highlight);
+  --color-ring-action-primary: var(--ring-action-primary);
+  --color-ring-text-primary: var(--ring-text-primary);
+  --color-ring-text-secondary: var(--ring-text-secondary);
+  --color-ring-text-tertiary: var(--ring-text-tertiary);
+  --color-ring-text-disabled: var(--ring-text-disabled);
+  --color-ring-text-brand: var(--ring-text-brand);
+  --color-ring-text-link: var(--ring-text-link);
+  --color-ring-text-inverse: var(--ring-text-inverse);
+  --color-ring-text-inverse-secondary: var(--ring-text-inverse-secondary);
+  --color-ring-text-inverse-muted: var(--ring-text-inverse-muted);
+  --color-ring-border-default: var(--ring-border-default);
+  --color-ring-border-subtle: var(--ring-border-subtle);
+  --color-ring-border-strong: var(--ring-border-strong);
+  --color-ring-border-emphasis: var(--ring-border-emphasis);
+  --color-ring-border-inverse: var(--ring-border-inverse);
+  --color-ring-illustration-line: var(--ring-illustration-line);
+  --color-ring-effect-shadow: var(--ring-effect-shadow);
+  --color-ring-device-body: var(--ring-device-body);
+  --color-ring-device-bezel: var(--ring-device-bezel);
+  --color-ring-device-face: var(--ring-device-face);
+  --color-ring-device-rim: var(--ring-device-rim);
+  --color-ring-device-lamp-off: var(--ring-device-lamp-off);
+}

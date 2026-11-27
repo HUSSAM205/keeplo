@@ -1,0 +1,46 @@
+/*
+ * About "who we are" loop diagram (src/components/about/AboutWhoWeAre.tsx),
+ * from the Figma Motion timeline on "The name" card (444:7226), 8s, looping:
+ *   - Orbit (the navy arc and its gold dot): one full clockwise turn, linear.
+ *   - Each moment pill pulses as the dot reaches it: scale 1 -> 1.1 over 0.3s
+ *     (ease-out), back to 1 over 0.4s (ease-in-out). Right pill at 2s, bottom
+ *     at 4s, left at 6s, top at 8s (= 0s, so the top pill starts enlarged).
+ *     One keyframe set peaks at 2s; --pulse-delay shifts it for each pill.
+ * With reduced motion the diagram stays still, as drawn in Figma.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-loop-orbit {
+    animation: about-loop-orbit 8s linear infinite;
+  }
+
+  .about-loop-pill {
+    animation: about-loop-pulse 8s infinite;
+    animation-delay: var(--pulse-delay, 0s);
+  }
+}
+
+@keyframes about-loop-orbit {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes about-loop-pulse {
+  0%,
+  21.25% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  25% {
+    scale: 1.1;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  30%,
+  100% {
+    scale: 1;
+  }
+}

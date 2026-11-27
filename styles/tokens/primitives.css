@@ -1,0 +1,70 @@
+/*
+ * Primitives: raw color palette
+ * Generated from Figma variables (file "keeplo"). Names and aliases mirror Figma exactly.
+ * Do not edit values by hand; update Figma and regenerate.
+ */
+
+:root {
+  --navy-50: #F3F7FF;
+  --navy-100: #CBD9F6;
+  --navy-200: #A9BCE2;
+  --navy-300: #899FCC;
+  --navy-400: #6B83B5;
+  --navy-500: #4E689D;
+  --navy-600: #344D84;
+  --navy-700: #1C346A;
+  --navy-800: #071B50;
+  --navy-900: #020B2D;
+  --coral-50: #FEF4F3;
+  --coral-100: #FFDBD5;
+  --coral-200: #FFC0B7;
+  --coral-300: #FFA497;
+  --coral-400: #FF8676;
+  --coral-500: #F16F60;
+  --coral-600: #C2473B;
+  --coral-700: #911F18;
+  --coral-800: #5D0001;
+  --coral-900: #280000;
+  --gold-50: #FFF6E3;
+  --gold-100: #FFE8B7;
+  --gold-200: #FDDB8D;
+  --gold-300: #F4CE78;
+  --gold-400: #CDA953;
+  --gold-500: #A88530;
+  --gold-600: #836303;
+  --gold-700: #5C4400;
+  --gold-800: #372800;
+  --gold-900: #170E00;
+  --error-50: #FFF4F2;
+  --error-100: #FED6CF;
+  --error-200: #FEB7AB;
+  --error-300: #FF9484;
+  --error-400: #FF6B59;
+  --error-500: #EF4A3A;
+  --error-600: #D92D20;
+  --error-700: #9E0200;
+  --error-800: #600000;
+  --error-900: #280000;
+  --success-50: #E5FEED;
+  --success-100: #BEF0CE;
+  --success-200: #99DFB1;
+  --success-300: #76CE97;
+  --success-400: #55BB7F;
+  --success-500: #33A869;
+  --success-600: #079455;
+  --success-700: #006638;
+  --success-800: #003B1E;
+  --success-900: #001506;
+  --grey-50: #F4F7FC;
+  --grey-100: #E9EDF4;
+  --grey-200: #DADEE7;
+  --grey-300: #C2C7D2;
+  --grey-400: #999FAA;
+  --grey-500: #747A87;
+  --grey-600: #545B68;
+  --grey-700: #3C4250;
+  --grey-800: #222937;
+  --grey-900: #0F1624;
+  --black: #030303;
+  --white: #FCFCFC;
+}

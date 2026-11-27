@@ -1,0 +1,31 @@
+/*
+ * Tablet headlines (client decision): from md (768px) the Display text styles,
+ * which are the site's headlines, already use their Desktop sizes. Body,
+ * button and English styles keep switching at lg (1024px), as generated.
+ *
+ * Values copy the Desktop mode in tokens/typography.css; keep them in sync
+ * when the tokens are regenerated.
+ */
+
+@media (width >= 48rem) {
+  :root {
+    --font-size-display-2xl: 4.5rem /* 72px */;
+    --line-height-display-2xl: 5.1875rem /* 83px */;
+    --font-size-display-xl: 3.75rem /* 60px */;
+    --line-height-display-xl: 5.25rem /* 84px, client override */;
+    --font-size-display-lg: 3rem /* 48px */;
+    --line-height-display-lg: 4.25rem /* 68px, client override */;
+    --font-size-display-md: 2.5rem /* 40px */;
+    --line-height-display-md: 3.5rem /* 56px, client override */;
+    --font-size-display-sm: 2rem /* 32px */;
+    --line-height-display-sm: 2.75rem /* 44px */;
+    --font-size-display-xs: 1.75rem /* 28px */;
+    --line-height-display-xs: 2.5rem /* 40px */;
+    --font-size-display-numeral: 6.5rem /* 104px */;
+    --line-height-display-numeral: 6.5rem /* 104px */;
+    --font-size-display-hero: 7.5rem /* 120px */;
+    --line-height-display-hero: 8.5rem /* 136px */;
+    --font-size-display-3xl: 6rem /* 96px */;
+    --line-height-display-3xl: 6.875rem /* 110px */;
+  }
+}
