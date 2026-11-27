@@ -87,3 +87,30 @@ Files in `src/app/` apply site-wide. To give a page its own share image, put an 
 - Use Tailwind's logical utilities so layouts mirror correctly: `ms-*` / `me-*`, `ps-*` / `pe-*`, `start-*` / `end-*`, `text-start` / `text-end`, `border-s` / `border-e`, `rounded-s-*` / `rounded-e-*`. Avoid `ml-*`, `mr-*`, `left-*`, `right-*`, `text-left` and `text-right` unless something must stay physical.
 - For direction-specific tweaks, use the `rtl:` and `ltr:` variants, e.g. `rtl:rotate-180` on an arrow icon.
 - For embedded LTR content (code, emails, phone numbers, Latin brand names), wrap it in an element with `dir="ltr"`, or use `<bdi>` for user-generated text.
+
+## Deployment
+
+- **Repository:** https://github.com/HUSSAM205/keeplo-website (branch `main`)
+- **Hosting:** Vercel project `keeplo`, framework preset Next.js, root directory `./`,
+  default build (`next build`), install (`npm install`, which uses `package-lock.json`) and output settings.
+- **Workflow:** every push to `main` triggers a production deployment on Vercel.
+  Pushes to other branches and pull requests get preview deployments.
+- **Requirements:** Node.js 20.9 or later and npm. Locally: `npm ci`, then `npm run dev` or `npm run build`.
+- **Type checks:** `next build` type-checks the project. To run `npx tsc --noEmit` on its own,
+  run `npx next typegen` first, which generates the route types (`PageProps`, `LayoutProps`).
+
+### Environment variables
+
+Both are optional. Set them in Vercel → Project → Settings → Environment Variables, Production only.
+
+| Variable | Purpose | When to set |
+| --- | --- | --- |
+| `SITE_URL` | Canonical, Open Graph and sitemap origin, e.g. `https://keeplo.com` | Once the custom domain is live |
+| `SITE_INDEXABLE` | `true` lets search engines index the site | Production only, together with `SITE_URL` |
+
+Without them the site still works, but every page is `noindex` and `robots.txt` blocks crawlers.
+
+### Backend
+
+The site is frontend-only. Forms (login, signup, contact, book a meeting, portal) run on
+sample data and dev previews. The backend contracts are described in `docs/`.
