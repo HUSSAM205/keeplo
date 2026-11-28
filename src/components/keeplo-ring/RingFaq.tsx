@@ -37,8 +37,8 @@ export function RingFaq() {
             style={revealOrder(0)}
             className="flex items-center gap-xs rounded-full border border-surface-secondary bg-grey-50 px-sm py-2xs type-body-sm-semibold text-text-secondary"
           >
-            {content.eyebrow}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-brand-secondary" />
+            {content.eyebrow}
           </p>
           <h2 id="ring-faq-title" data-reveal="" style={revealOrder(0)} className="type-display-md-bold md:type-display-xl-bold">
             <span className="block text-text-primary">{content.headline.firstLine}</span>{" "}

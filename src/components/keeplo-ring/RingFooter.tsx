@@ -92,8 +92,6 @@ export function RingFooter({ withBottomBar = false }: { withBottomBar?: boolean 
           <div data-reveal="" style={revealOrder(0)} className="flex flex-col items-start gap-lg lg:w-[216px]">
             <a href={`#${ringSectionIds.hero}`} aria-label={content.backToTopLabel} className={`text-text-inverse ${focusClass}`}>
               <RingLogo
-                className="gap-xs"
-                markClassName="size-[34px]"
                 textClassName="text-[1.25rem] leading-[1.875rem] lg:text-[1.75rem] lg:leading-10"
               />
             </a>

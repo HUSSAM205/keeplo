@@ -13,7 +13,8 @@ import { ButtonLink } from "@/components/ui/Button";
  *
  * Desktop (lg+): text at the start (right), bottom-aligned, the product image
  * at the end (left), flush with the bottom edge. Below lg: text and buttons,
- * then the image. The image is a marked placeholder until one is approved.
+ * then the image, at its own ratio so nothing is cropped (a marked
+ * placeholder, 240 / 380px tall, when there is no image).
  */
 export function ProductPromoBand({ content, id = "product-promo" }: { content: PromoBandContent; id?: string }) {
   return (
@@ -62,11 +63,14 @@ export function ProductPromoBand({ content, id = "product-promo" }: { content: P
           </div>
         </div>
 
-        {/* Product image, flush with the bottom on desktop (Figma 560×380; mobile 240px tall). */}
+        {/* Product image, flush with the bottom on desktop (Figma 560 wide). */}
         <div
           data-reveal=""
           style={revealOrder(3)}
-          className="relative grid h-60 w-full shrink-0 place-items-center overflow-hidden rounded-t-2xl bg-surface-brand-raised text-center lg:h-[380px] lg:w-[min(560px,45%)]"
+          className={
+            "relative grid w-full shrink-0 place-items-center overflow-hidden rounded-t-2xl bg-surface-brand-raised text-center lg:w-[min(560px,45%)] " +
+            (content.image ? "aspect-[1600/906]" : "h-60 lg:h-[380px]")
+          }
         >
           {content.image ? (
             <Image src={content.image.src} alt={content.image.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />

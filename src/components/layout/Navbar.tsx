@@ -13,7 +13,7 @@ import {
   type NavItem,
 } from "@/content/navigation";
 import { ButtonLink } from "@/components/ui/Button";
-import { ChevronDownIcon, ChevronLeftIcon, CloseIcon, KeeploRingIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, ChevronLeftIcon, CloseIcon } from "@/components/ui/icons";
 import type { PortalAccount } from "@/lib/portal/types";
 import { isPortalSectionCurrent } from "@/components/portal/PortalTabs";
 import { AccountMenu } from "./AccountMenu";
@@ -234,9 +234,6 @@ function DropdownItem({
         focusRing
       }
     >
-      <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white">
-        <KeeploRingIcon className="size-[26px]" />
-      </span>
       <span className="flex min-w-0 flex-1 flex-col gap-3xs text-start">
         <span dir="ltr" className="self-start type-english-heading-sm text-text-primary">
           {item.label}

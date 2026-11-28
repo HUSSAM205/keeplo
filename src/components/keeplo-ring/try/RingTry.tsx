@@ -51,8 +51,6 @@ function TopBar() {
         <div className="flex items-center gap-md">
           <Link href={content.home.href} aria-label={content.a11y.home} className={`rounded-md text-text-primary ${focusRing}`}>
             <RingLogo
-              className="gap-[5.2px] lg:gap-1.5"
-              markClassName="size-[22px] lg:size-[26px]"
               textClassName="text-[1.25rem] leading-[1.625rem] lg:leading-[1.875rem]"
             />
           </Link>

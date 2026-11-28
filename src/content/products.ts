@@ -53,10 +53,10 @@ const keeploRing: Product = {
   benefit: "تجربة انتظار واستلام أريح لعميلك",
   href: routes.keeploRing,
   accent: "coral",
-  /** Figma "Customer" phone (344:18371) and "Cashier" tablet (344:18390) mockups. */
+  /** Client mockup: the customer's phone and the orders screen on a tablet, on a light background. */
   visual: {
     src: ringMockups.src,
-    alt: "شاشة Keeplo Ring على جوال العميل تعرض رقم الطلب 124 وحالته، وشاشة الكاشير على جهاز لوحي لإرسال الطلبات وتجهيزها",
+    alt: "شاشة Keeplo Ring على جوال العميل تعرض أن الطلب 47 يتحضّر، وشاشة الطلبات على جهاز لوحي مقسّمة إلى جديد ويتحضّر وجاهز",
     width: ringMockups.width,
     height: ringMockups.height,
   },

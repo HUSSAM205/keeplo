@@ -23,13 +23,15 @@ export function PricingPlans({ content, revealFrom = 0 }: { content: PricingCont
         <BillingToggle billing={content.billing} period={period} onChange={setPeriod} />
       </div>
 
-      <ul className="flex w-full flex-col items-center gap-xl lg:flex-row lg:justify-center">
+      {/* From lg, cards share one height; the featured one reaches 40px further
+          up and down (Figma: 521 vs 601px). */}
+      <ul className="flex w-full flex-col items-center gap-xl lg:flex-row lg:items-stretch lg:justify-center lg:py-10">
         {content.plans.map((plan, index) => (
           <li
             key={plan.id}
             data-reveal=""
             style={revealOrder(revealFrom + 1 + index)}
-            className={`flex w-full ${plan.featured ? "max-w-[380px]" : "max-w-[360px]"} lg:flex-1`}
+            className={`flex w-full ${plan.featured ? "max-w-[380px] lg:-my-10" : "max-w-[360px]"} lg:flex-1`}
           >
             <PlanCard plan={plan} period={period} content={content} />
           </li>

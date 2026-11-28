@@ -10,6 +10,9 @@ import {
 import { revealOrder } from "@/components/motion/reveal-order";
 import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 
+/** Pause button beside the dots: hidden at the client's request (2026-11-28). */
+const showAutoplayToggle = false;
+
 /*
  * Hero feature cards ("Feature card", "Frame 18", "Frame 19" in Figma).
  *
@@ -251,8 +254,8 @@ export function FeatureCards({ cards }: { cards: FeatureCard[] }) {
         })}
       </ul>
 
-      {/* Carousel position and autoplay pause (mobile only). */}
-      <div className="flex items-center gap-sm md:hidden">
+      {/* Carousel position, centred, and the (hidden) autoplay pause (mobile only). */}
+      <div className="flex items-center justify-center gap-sm self-center md:hidden">
         <div className="flex">
         {cards.map((card, index) => (
           <button
@@ -272,13 +275,15 @@ export function FeatureCards({ cards }: { cards: FeatureCard[] }) {
           </button>
         ))}
         </div>
-        <AutoplayToggle
-          tone="dark"
-          paused={userPaused}
-          onToggle={toggleAutoplay}
-          pauseLabel={heroA11y.pauseAutoplay}
-          playLabel={heroA11y.playAutoplay}
-        />
+        {showAutoplayToggle && (
+          <AutoplayToggle
+            tone="dark"
+            paused={userPaused}
+            onToggle={toggleAutoplay}
+            pauseLabel={heroA11y.pauseAutoplay}
+            playLabel={heroA11y.playAutoplay}
+          />
+        )}
       </div>
     </div>
   );

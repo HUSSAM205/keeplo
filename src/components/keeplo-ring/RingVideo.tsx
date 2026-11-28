@@ -35,8 +35,8 @@ export function RingVideo() {
       >
         <div className="flex flex-col items-center gap-md text-center [grid-area:text] lg:items-start lg:text-start">
           <p data-reveal="" style={revealOrder(0)} className="flex items-center gap-xs type-body-sm-semibold text-brand-secondary">
-            {content.eyebrow}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-brand-secondary" />
+            {content.eyebrow}
           </p>
           <h2
             id="ring-video-title"

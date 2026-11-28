@@ -11,8 +11,8 @@ import { stylisticAlternates } from "@/lib/typography";
  * desktop 221:19211, mobile 221:19567). Desktop: text on the right, the
  * product visual on the left, flush with the bottom edge. Mobile and tablet:
  * tag, title, visual, text, then the button (sized to its label; client request).
- * The visual is Keeplo Ring's device mockups (the same image as its product
- * card), fitted inside the panel; a marked placeholder shows if it is removed.
+ * The visual is Keeplo Ring's mockup image (the same as its product card),
+ * shown at its own ratio; a marked placeholder shows if it is removed.
  */
 const ringVisual = products.find((product) => product.slug === "keeplo-ring")?.visual ?? null;
 
@@ -25,7 +25,7 @@ function Visual({ className, sizes }: { className: string; sizes: string }) {
           alt={ringVisual.alt}
           fill
           sizes={sizes}
-          className="object-contain p-md lg:p-xl"
+          className="object-cover"
         />
       ) : (
         <span className="type-body-md-medium text-text-inverse-secondary">{productLabels.visualPlaceholder}</span>
@@ -58,7 +58,7 @@ export function BlogProductPromo() {
             >
               {content.title}
             </h2>
-            <Visual className="grid h-[200px] w-full rounded-xl md:h-[280px] lg:hidden" sizes="(min-width: 48rem) 690px, 100vw" />
+            <Visual className={`grid w-full rounded-xl lg:hidden ${ringVisual ? "aspect-[1600/906]" : "h-[200px] md:h-[280px]"}`} sizes="(min-width: 48rem) 690px, 100vw" />
             <p
               data-reveal=""
               style={revealOrder(1)}
@@ -72,7 +72,10 @@ export function BlogProductPromo() {
               </ButtonLink>
             </div>
           </div>
-          <Visual className="hidden h-[388px] w-[47%] max-w-[520px] shrink-0 rounded-t-2xl lg:grid" sizes="520px" />
+          <Visual
+            className={`hidden w-[47%] max-w-[520px] shrink-0 rounded-t-2xl lg:grid ${ringVisual ? "aspect-[1600/906] self-end" : "h-[388px]"}`}
+            sizes="520px"
+          />
         </div>
       </RevealGroup>
     </section>

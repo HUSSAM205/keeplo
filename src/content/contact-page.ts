@@ -121,7 +121,7 @@ export const contactChannels: ContactChannel[] = [
 
 /** Navy "book a meeting" card under the contact channels. */
 export const contactMeetingPrompt = {
-  title: "تريد مناقشة مشكلة بالتفصيل؟",
+  title: "تبي نتناقش بالتفاصيل؟",
   action: { label: "احجز اجتماعًا", href: routes.bookMeeting } satisfies NavLink,
 } as const;
 

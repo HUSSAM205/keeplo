@@ -7,6 +7,9 @@ import { RoundArrowButton } from "@/components/ui/RoundArrowButton";
 import { PaginationDots } from "@/components/ui/PaginationDots";
 import { AutoplayToggle } from "@/components/ui/AutoplayToggle";
 
+/** Pause button beside the arrows: hidden at the client's request (2026-11-28). */
+const showAutoplayToggle = false;
+
 /*
  * "ليش Keeplo؟" question deck (Figma component "Question deck", variants
  * Card=1–4 × Phase=Rest/Leaving/Entering; annotation "05 Why Keeplo").
@@ -295,12 +298,14 @@ export function QuestionDeck({ cards = whyKeeploContent.questions }: { cards?: Q
               next("left");
             }}
           />
-          <AutoplayToggle
-            paused={userPaused}
-            onToggle={toggleAutoplay}
-            pauseLabel={labels.pauseAutoplay}
-            playLabel={labels.playAutoplay}
-          />
+          {showAutoplayToggle && (
+            <AutoplayToggle
+              paused={userPaused}
+              onToggle={toggleAutoplay}
+              pauseLabel={labels.pauseAutoplay}
+              playLabel={labels.playAutoplay}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -11,9 +11,6 @@ export function RingSwapBand({ label, className = "" }: { label: string; classNa
       className={`ring-swap-band flex h-[68px] w-full items-center justify-center gap-xs px-md text-text-primary md:h-[86px] md:gap-sm md:px-xl ${className}`}
     >
       <RingLogo
-        markTone="inherit"
-        className="gap-[4.7px] md:gap-xs"
-        markClassName="size-[22px] md:size-[34px]"
         textClassName="text-[1.25rem] leading-[1.75rem] md:leading-[1.875rem]"
       />
       <span className="flex items-center gap-xs">

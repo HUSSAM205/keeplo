@@ -2,8 +2,9 @@ import Image from "next/image";
 import { productLabels, type ProductVisual as Visual } from "@/content/products";
 
 /*
- * Product image area: the product's device mockups, fitted inside the grey
- * panel. Without an approved visual it shows the Figma placeholder: grey
+ * Product image area: the whole product mockup image, never cropped. Panels
+ * differ in ratio, so the panel takes the image's own light backdrop (#F7F7F7,
+ * no token) and the spare space blends in. Without an approved visual it shows the Figma placeholder: grey
  * panel, 1.5px dashed border, "عرض بصري للمنتج".
  */
 export function ProductVisual({
@@ -19,8 +20,8 @@ export function ProductVisual({
 }) {
   if (visual) {
     return (
-      <div className={`relative overflow-hidden rounded-xl bg-surface-secondary ${className}`}>
-        <Image src={visual.src} alt={visual.alt} fill sizes={sizes} className="object-contain p-md lg:p-xl" />
+      <div className={`relative overflow-hidden rounded-xl bg-[#f7f7f7] ${className}`}>
+        <Image src={visual.src} alt={visual.alt} fill sizes={sizes} className="object-contain" />
       </div>
     );
   }

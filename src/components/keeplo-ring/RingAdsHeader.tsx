@@ -51,7 +51,7 @@ function DesktopBar() {
     <div className="layout-container hidden pt-md lg:block">
       <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-xl rounded-full border border-navy-100 bg-surface-glass py-sm ps-[28px] pe-sm shadow-[0_4px_32px_0_var(--effect-shadow-soft)] backdrop-blur-[10px]">
         <a href={topHref} aria-label={content.a11y.top} className={`justify-self-start rounded-md text-text-primary ${focusRing}`}>
-          <RingLogo className="gap-[4.8px]" markClassName="size-5" textClassName="text-[1.5rem] leading-6" />
+          <RingLogo textClassName="text-[1.5rem] leading-6" />
         </a>
 
         <nav aria-label={content.a11y.nav}>
@@ -124,7 +124,7 @@ function MobileBar() {
   }, [open]);
 
   const logo = (
-    <RingLogo className="gap-[5.2px] text-text-primary" markClassName="size-[22px]" textClassName="text-[1.25rem] leading-[1.625rem]" />
+    <RingLogo className="text-text-primary" textClassName="text-[1.25rem] leading-[1.625rem]" />
   );
 
   return (

@@ -152,6 +152,18 @@ export function KeeploRingIcon(props: IconProps) {
   );
 }
 
+/** Gift (20×20), on the Keeplo Ring free-trial offer. Not in Figma; same stroke style as the others. */
+export function GiftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" {...props}>
+      <g {...stroke} strokeWidth={1.8}>
+        <path d="M3 7.5h14v3H3zM4.5 10.5V17h11v-6.5M10 7.5V17" />
+        <path d="M10 7.5C8.5 4 5 4 5.5 6s4.5 1.5 4.5 1.5Zm0 0c1.5-3.5 5-3.5 4.5-1.5S10 7.5 10 7.5Z" />
+      </g>
+    </svg>
+  );
+}
+
 /** Figma "Download" (16×16), before "تنزيل الفاتورة" in the portal. */
 export function DownloadIcon(props: IconProps) {
   return (

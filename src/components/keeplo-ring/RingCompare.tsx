@@ -43,8 +43,8 @@ export function RingCompare() {
       <div className="layout-container flex flex-col items-center gap-2xl pt-5xl pb-5xl md:gap-4xl lg:pt-7xl lg:pb-4xl">
         <RevealGroup className="flex flex-col items-center gap-md text-center">
           <p data-reveal="" style={revealOrder(0)} className="flex items-center gap-xs type-body-sm-semibold text-brand-secondary">
-            {content.eyebrow}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-brand-secondary" />
+            {content.eyebrow}
           </p>
           <h2
             id="ring-compare-title"

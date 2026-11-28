@@ -138,8 +138,6 @@ function DesktopPill({
           className={`flex h-10 items-center rounded-full bg-navy-700 px-md text-text-inverse ${focusRing}`}
         >
           <RingLogo
-            className="gap-[4.8px]"
-            markClassName="size-5"
             textClassName="text-[1.05rem] leading-6"
           />
         </a>
@@ -193,8 +191,7 @@ function MobileBar({ visible }: { visible: boolean }) {
         className={`rounded-md ${focusRing}`}
       >
         <RingLogo
-          className="gap-[5.2px] text-text-primary"
-          markClassName="size-[22px]"
+          className="text-text-primary"
           textClassName="text-[1.25rem] leading-[1.625rem]"
         />
       </a>

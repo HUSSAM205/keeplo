@@ -10,8 +10,8 @@ import type { BillingPeriod, PricingContent, PricingPlan } from "@/content/keepl
 
 const looks = {
   default: {
-    // Figma 521px; a little more so the two plain cards stay the same height with real text.
-    card: "border border-navy-800 bg-surface-primary lg:min-h-[540px]",
+    // Figma 521px; the row stretches all cards to the tallest one (PricingPlans).
+    card: "border border-navy-800 bg-surface-primary lg:min-h-[521px]",
     name: "text-text-primary",
     amount: "text-text-primary",
     muted: "text-text-secondary",
@@ -21,7 +21,7 @@ const looks = {
     button: "secondary",
   },
   featured: {
-    card: "bg-surface-brand lg:min-h-[601px]",
+    card: "bg-surface-brand",
     name: "text-text-inverse",
     amount: "text-text-inverse",
     muted: "text-text-inverse-secondary",
@@ -41,9 +41,9 @@ function Tick({ fill, stroke }: { fill: string; stroke: string }) {
   );
 }
 
-/** "1,200" for a set price; the pending mark when it isn't decided. */
-function formatAmount(price: number | null, pending: string) {
-  return price === null ? pending : price.toLocaleString("en-US");
+/** "1,200" */
+function formatAmount(price: number) {
+  return price.toLocaleString("en-US");
 }
 
 export function PlanCard({
@@ -58,6 +58,7 @@ export function PlanCard({
   const look = looks[plan.featured ? "featured" : "default"];
   const unit = content.billing.options.find((option) => option.period === period)?.unit ?? "";
   const price = plan.price[period];
+  const priceText = plan.priceLabel ?? (price === null ? content.pendingPrice : null);
 
   return (
     <article
@@ -74,15 +75,20 @@ export function PlanCard({
         {plan.name}
       </h3>
 
-      {/* Price: amount and currency, then the period. Changes with the toggle. */}
-      <p className="mt-[18px] flex items-end gap-xs">
-        <span key={`${period}-${price}`} className={`ring-price-swap type-display-lg-bold ${look.amount}`}>
-          {formatAmount(price, content.pendingPrice)}{" "}
-          {/* Pure Thmanyah, so "ر.س" forms the font's riyal symbol (as in Figma). */}
-          <span className="font-(family-name:--font-stack-display-pure)">{content.currency}</span>
-        </span>
-        <span className={`pb-1 type-body-md-medium ${look.muted}`}>{unit}</span>
-      </p>
+      {/* Price: amount and currency, then the period. Changes with the toggle.
+          Without a set amount, a short text ("حسب الطلب", "نحددها قريب") in its place. */}
+      {priceText ? (
+        <p className={`mt-[18px] type-display-md-bold ${look.amount}`}>{priceText}</p>
+      ) : (
+        <p className="mt-[18px] flex items-end gap-xs">
+          <span key={`${period}-${price}`} className={`ring-price-swap type-display-lg-bold ${look.amount}`}>
+            {formatAmount(price as number)}{" "}
+            {/* Pure Thmanyah, so "ر.س" forms the font's riyal symbol (as in Figma). */}
+            <span className="font-(family-name:--font-stack-display-pure)">{content.currency}</span>
+          </span>
+          <span className={`pb-1 type-body-md-medium ${look.muted}`}>{unit}</span>
+        </p>
+      )}
 
       <p className={`mt-xs type-body-md-regular ${look.muted}`}>{plan.description}</p>
 
@@ -96,8 +102,11 @@ export function PlanCard({
               {feature.label}
             </li>
           ) : (
-            <li key={feature.label} className={`flex items-center gap-xs type-body-md-medium ${look.feature}`}>
-              <Tick {...look.tick} />
+            <li key={feature.label} className={`flex items-start gap-xs text-start type-body-md-medium ${look.feature}`}>
+              {/* Centred on the first line when a feature wraps. */}
+              <span className="flex h-[1lh] items-center">
+                <Tick {...look.tick} />
+              </span>
               {feature.label}
             </li>
           ),

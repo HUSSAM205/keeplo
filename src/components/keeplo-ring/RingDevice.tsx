@@ -1,22 +1,25 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ringHowItWorksLabels, stepNumber, type RingHowItWorksTab } from "@/content/keeplo-ring";
 
 /*
  * Device of "كيف يشتغل": the phone (customer) or tablet (business) body from
  * Figma, light grey with an 8px navy edge. The screen UI is NOT recreated:
- * each step plays its own pre-recorded clip (content `video`), and the clip
- * of the open step cross-fades in (250ms, as the Figma screen change). Until
- * a clip exists, a clearly marked placeholder shows instead.
+ * each step shows its own pre-recorded clip (content `video`) or, until one
+ * exists, the client's screenshot of that step (content `image`); the open
+ * step cross-fades in (250ms, as the Figma screen change). With neither, a
+ * clearly marked placeholder shows instead.
  *
  * Sizes are the desktop Figma ones times --device-scale (mobile frame: phone
  * 0.6, tablet 0.72).
  */
 
 const bodies = {
-  // Figma "Phone (sticky)" 300×579, radius 32, with the 92×24 notch 24px from the top.
-  phone: "w-[calc(300px*var(--device-scale))] h-[calc(579px*var(--device-scale))] rounded-[calc(32px*var(--device-scale))]",
+  // Figma "Phone (sticky)" 300 wide, radius 32, with the 92×24 notch. Taller than
+  // Figma's 579 (client decision) so the 390×844 screenshots fit uncropped.
+  phone: "w-[calc(300px*var(--device-scale))] h-[calc(631px*var(--device-scale))] rounded-[calc(32px*var(--device-scale))]",
   // Figma "Tablet (sticky)" 480×420, radius 24, with a small camera dot.
   tablet: "w-[calc(480px*var(--device-scale))] h-[calc(420px*var(--device-scale))] rounded-[calc(24px*var(--device-scale))]",
 };
@@ -77,6 +80,15 @@ export function RingDevice({
               playsInline
               preload={index === 0 ? "auto" : "metadata"}
               className="size-full object-cover"
+            />
+          ) : step.image ? (
+            <Image
+              src={step.image}
+              alt=""
+              fill
+              sizes={tab.device === "phone" ? "300px" : "480px"}
+              placeholder="blur"
+              className="object-cover"
             />
           ) : (
             // Marked placeholder: dashed panel inside the screen (below the phone's notch).

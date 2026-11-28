@@ -3,6 +3,7 @@ import { ringPricingContent } from "@/content/keeplo-ring-pricing";
 import { RevealGroup } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/reveal-order";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
+import { GiftIcon } from "@/components/ui/icons";
 
 /*
  * "الباقات" (Figma "05 Pricing Plans (3 plans)" desktop 363:19572, "06 Pricing ·
@@ -20,9 +21,22 @@ export function RingPricing() {
     >
       <RevealGroup className="layout-container flex flex-col items-center gap-2xl text-center lg:gap-2xl">
         <div className="flex max-w-[655px] flex-col items-center gap-md">
+          {/* Limited offer (client copy, no Figma frame): gold pill above the heading. */}
+          {content.offer && (
+            <p
+              data-reveal=""
+              style={revealOrder(0)}
+              className="mb-xs flex items-center gap-xs rounded-full border border-gold-300 bg-surface-accent-gold py-xs ps-xs pe-md type-body-md-semibold text-text-primary"
+            >
+              <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-gold-300">
+                <GiftIcon className="size-4" />
+              </span>
+              {content.offer}
+            </p>
+          )}
           <p data-reveal="" style={revealOrder(0)} className="flex items-center gap-xs type-body-sm-semibold text-text-secondary">
-            {content.eyebrow}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-brand-secondary" />
+            {content.eyebrow}
           </p>
           <h2 id="ring-pricing-title" data-reveal="" style={revealOrder(0)} className="type-display-lg-bold text-text-primary">
             {content.heading}

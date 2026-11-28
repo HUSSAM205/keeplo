@@ -59,7 +59,7 @@ function Blob({ style }: { style: CSSProperties }) {
  * the same units relative to the device's top-left corner. Everything is
  * multiplied by the device scale. */
 const DEVICE = {
-  phone: { width: 300, height: 579 },
+  phone: { width: 300, height: 631 },
   tablet: { width: 480, height: 420 },
 };
 const desktopBlob = {
@@ -284,6 +284,9 @@ const DESKTOP_STEPS_OFFSET = 8;
 /* Tablet: larger than Figma's 480×420 (client request) so every step's line reaches it;
  * capped where it would run into the steps column. */
 const DESKTOP_TABLET_MAX = 1.175;
+/* Phone: larger than Figma's 300px wide (client request). It starts level with the
+ * tabs (they sit centred, clear of it), so it also gets the tabs' height. */
+const DESKTOP_PHONE_MAX = 1.15;
 
 const desktopAbove = () => DESKTOP_TABS;
 
@@ -301,10 +304,10 @@ function DesktopDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
   // Devices at full size when the screen is tall enough, smaller otherwise.
   const room = useDeviceRoom(observed, desktopAbove, demoRef);
   const scales = {
-    phone: room ? clamp(room.height / DEVICE.phone.height, 0.4, 1) : 1,
+    phone: room ? clamp((room.height + DESKTOP_TABS) / DEVICE.phone.height, 0.4, DESKTOP_PHONE_MAX) : 1,
     tablet: room ? clamp(room.height / DEVICE.tablet.height, 0.4, DESKTOP_TABLET_MAX) : 1,
   };
-  const deviceHeight = Math.max(DEVICE.phone.height * scales.phone, DEVICE.tablet.height * scales.tablet);
+  const deviceHeight = Math.max(DEVICE.phone.height * scales.phone - DESKTOP_TABS, DEVICE.tablet.height * scales.tablet);
   // The four steps also shrink a little when they wouldn't fit above the Ring nav.
   const stepsScale = room ? clamp((room.height - DESKTOP_STEPS_OFFSET) / stepsHeight, 0.6, 1) : 1;
 
@@ -361,8 +364,13 @@ function DesktopDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
               ref={(element) => {
                 deviceRefs.current[index] = element;
               }}
-              // Figma: phone 70px from the side, tablet 12px; both level with the first step.
-              style={{ left: t.device === "phone" ? 70 : 12, top: 0, ["--device-scale" as string]: scales[t.device] }}
+              // Figma: phone 70px from the side, tablet 12px. The tablet is level with the
+              // first step; the phone starts level with the tabs (see DESKTOP_PHONE_MAX).
+              style={{
+                left: t.device === "phone" ? 70 : 12,
+                top: t.device === "phone" ? -DESKTOP_TABS : 0,
+                ["--device-scale" as string]: scales[t.device],
+              }}
               className="absolute isolate"
             >
               {index === tabIndex && <Blob style={blobStyle(desktopBlob[t.device], scales[t.device])} />}
@@ -453,8 +461,8 @@ function DesktopDemo({ tabs, tabIndex, step, onTab, onStep }: DemoProps) {
  * sits beside the device and the device gets the full height), can be bigger still.
  */
 const MOBILE_MAX = {
-  narrow: { phone: 0.7, tablet: 0.8 },
-  wide: { phone: 0.85, tablet: 1 },
+  narrow: { phone: 0.85, tablet: 0.8 },
+  wide: { phone: 1, tablet: 1 },
 };
 /* Gap above the stage (24px) and the stage's own top and bottom padding (8px each). */
 const MOBILE_STAGE_PADDING = 8;

@@ -57,10 +57,10 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "قد تقدم المنشأة منتجًا ممتازًا، وتستثمر في التسويق، وتنجح في جذب عملاء جدد. لكن ماذا يحدث عندما تكون تجربة العميل نفسها أقل من توقعاته؟",
     image: {
-      src: "/images/blog/customer-experience-is-part-of-success.jpg",
-      alt: "مسار متعرّج تضيئه نقاط متصلة، عليه أيقونات متجر وطلب وقهوة وحقيبة تسوّق ونجمة، يمثّل مراحل رحلة العميل",
-      width: 1402,
-      height: 1122,
+      src: "/images/blog/customer-experience-is-part-of-success-v2.jpg",
+      alt: "برج من كتل كحلية قائم كله على قطعة مرجانية صغيرة",
+      width: 1024,
+      height: 688,
     },
     body: [
       {
@@ -148,10 +148,10 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "العميل لا يقيّم المنتج فقط، بل يكوّن انطباعه من الرحلة التي مر بها للحصول عليه.",
     image: {
-      src: "/images/blog/from-order-to-pickup.jpg",
-      alt: "مقهى بإضاءة دافئة: كاونتر طلب عليه جهاز نقطة بيع وأكياس طلبات جاهزة للاستلام، ومسار منقّط على الأرض يقود إليه",
-      width: 1402,
-      height: 1122,
+      src: "/images/blog/from-order-to-pickup-v2.jpg",
+      alt: "مسار حجارة كحلية في نصه فجوة الانتظار، يربطها قوس مرجاني، وينتهي بقرص ذهبي",
+      width: 1024,
+      height: 688,
     },
     body: [
       {
@@ -250,10 +250,10 @@ export const blogPosts: BlogPost[] = [
     title: "التقنية ليست الهدف.. كيف تختار الحل المناسب لتحسين تجربة عملائك؟",
     excerpt: "ليس كل نظام جديد يعني تجربة أفضل، وليس كل عملية تحتاج إلى ذكاء اصطناعي.",
     image: {
-      src: "/images/blog/technology-is-not-the-goal.jpg",
-      alt: "حاسوب محمول على مكتب يعرض لوحة تتبّع مراحل الطلب من السلة إلى التحضير ثم التسليم، مع رسوم بيانية",
-      width: 1402,
-      height: 1122,
+      src: "/images/blog/technology-is-not-the-goal-v2.jpg",
+      alt: "تركيبة كحلية معقدة، وجنبها قطعة مرجانية بسيطة راكبة في مكانها بالضبط",
+      width: 1024,
+      height: 688,
     },
     body: [
       {
@@ -357,10 +357,10 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "ليس كل عميل يواجه تجربة سيئة سيخبرك بذلك. هل غياب الشكاوى يعني بالضرورة أن العملاء راضون؟",
     image: {
-      src: "/images/blog/silent-customers.jpg",
-      alt: "طاولة في مقهى عليها فنجان قهوة، وفوقها فقاعة محادثة بثلاث نقاط يتبعها مسار منقّط إلى أيقونات بحث ورسم بياني وعلامة صح",
-      width: 1402,
-      height: 1122,
+      src: "/images/blog/silent-customers-v2.jpg",
+      alt: "صف أشكال كحلية ساكتة على هيئة فقاعات كلام، ووحدة مرجانية مائلة ومبتعدة عنهم",
+      width: 1024,
+      height: 688,
     },
     body: [
       { type: "lede", text: "ليس كل عميل يواجه تجربة سيئة سيخبرك بذلك." },
@@ -472,10 +472,10 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "فهل تقليل وقت الانتظار يستحق التكلفة؟ وهل تبسيط إجراءات الخدمة يحقق فائدة تجارية؟",
     image: {
-      src: "/images/blog/customer-experience-investment-or-cost.jpg",
-      alt: "خمس رسومات ثلاثية الأبعاد: عميل بنجمة، ومسار رحلة بأيقونات، وحاسوب بأيقونات ذكاء اصطناعي، وفقاعة محادثة بجرس صامت، وعملات متدرجة بسهم صاعد",
-      width: 1536,
-      height: 1024,
+      src: "/images/blog/customer-experience-investment-or-cost-v2.jpg",
+      alt: "ميزان ذهبي رفيع، والكرة المرجانية الصغيرة ترجح على كومة الأقراص الكحلية",
+      width: 1024,
+      height: 688,
     },
     body: [
       {

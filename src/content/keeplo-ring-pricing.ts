@@ -3,8 +3,8 @@
  * mobile "06 Pricing · Mobile" 338:15336). Edit plans here: names, prices,
  * descriptions, features and buttons. The section and cards update on their own.
  *
- * Everything marked "(يُحدد لاحقًا)" / "(تُحدد لاحقًا)" or priced `null` is a
- * Figma placeholder: the real plans and prices are not decided yet.
+ * Plan names, descriptions and features are the client's. Prices are not
+ * decided yet: `null` shows `pendingPrice` ("نحددها قريب") instead of an amount.
  */
 import { routes, type NavLink } from "./navigation";
 
@@ -20,8 +20,10 @@ export type PricingPlan = {
   /** Stable id, used in the sign-up link (?plan=…). */
   id: string;
   name: string;
-  /** Price per period in SAR. null = not decided yet (shows "—"). */
+  /** Price per period in SAR. null = not decided yet (shows `pendingPrice`). */
   price: Record<BillingPeriod, number | null>;
+  /** Text shown instead of a price, e.g. "حسب الطلب". Wins over `price`. */
+  priceLabel?: string;
   /** Who the plan is for. */
   description: string;
   features: PlanFeature[];
@@ -33,6 +35,8 @@ export type PricingPlan = {
 };
 
 export type PricingContent = {
+  /** Highlighted offer shown above the section heading. null hides it. */
+  offer: string | null;
   eyebrow: string;
   heading: string;
   subheading: string;
@@ -47,7 +51,7 @@ export type PricingContent = {
   };
   /** Shown after the amount; Thmanyah draws "ر.س" as the riyal symbol. */
   currency: string;
-  /** Shown instead of the amount when a price is null. */
+  /** Shown instead of the amount (no currency or period) when a price is null. */
   pendingPrice: string;
   /** In reading order (right to left on desktop, top to bottom on mobile). */
   plans: PricingPlan[];
@@ -55,14 +59,10 @@ export type PricingContent = {
 };
 
 const signup = (planId: string) => `${routes.signup}?plan=${planId}`;
-const pendingFeature: PlanFeature = { label: "ميزة إضافية (تُحدد لاحقًا)", pending: true };
-const coreFeatures: PlanFeature[] = [
-  { label: "مسح الكود بدون تطبيق" },
-  { label: "جوال العميل يرن لما يجهز طلبه" },
-  { label: "شاشة طلبات لفريقك" },
-];
+const features = (labels: string[]): PlanFeature[] => labels.map((label) => ({ label }));
 
 export const ringPricingContent: PricingContent = {
+  offer: "تجربة مجانية شهر لفترة محدودة",
   eyebrow: "الباقات",
   heading: "باقات واضحة، تناسب منشأتك.",
   subheading: "اختَر اللي يناسب احتياج منشأتك وميزانيتك، وخلّ علينا تجهيز الباقي.",
@@ -72,36 +72,59 @@ export const ringPricingContent: PricingContent = {
       { period: "yearly", label: "سنوي", unit: "/ سنة" },
     ],
     initial: "monthly",
-    yearlySavings: "وفّر —%",
+    // Hidden until the yearly discount is decided (e.g. "وفّر 20%").
+    yearlySavings: null,
     label: "مدة الاشتراك",
   },
   currency: "ر.س",
-  pendingPrice: "—",
+  pendingPrice: "نحددها قريب",
   plans: [
     {
-      id: "plan-1",
-      name: "اسم الباقة 1",
+      id: "basic",
+      name: "الأساسية",
       price: { monthly: null, yearly: null },
-      description: "لمنشأة بفرع واحد وطلبات يومية بسيطة (يُحدد لاحقًا).",
-      features: [...coreFeatures, pendingFeature],
-      action: { label: "اشترك الآن", href: signup("plan-1") },
+      description: "لمنشأة تبي تستغني عن البيجر وتنظّم الاستلام",
+      features: features([
+        "متابعة حالة الطلب من الجوال",
+        "الوقت المتوقع لجهوزية الطلب",
+        "إشعار للعميل لما يجهز طلبه",
+        "بدون أجهزة بيجر، فلا شحن ولا صيانة ولا فقدان",
+        "لوحة تحكم لإدارة الطلبات والاستلام",
+        "Chatbot للرد على استفسارات العملاء",
+        "تقرير شهري مختصر بأوقات الانتظار وعدد الطلبات",
+      ]),
+      action: { label: "اشترك الآن", href: signup("basic") },
     },
     {
-      id: "plan-2",
-      name: "اسم الباقة 2",
+      id: "growth",
+      name: "النمو",
       price: { monthly: null, yearly: null },
-      description: "للمنشآت اللي عندها زحمة يومية (يُحدد لاحقًا).",
-      features: [...coreFeatures, pendingFeature, pendingFeature],
-      action: { label: "اشترك الآن", href: signup("plan-2") },
+      description: "للمنشآت اللي تبي ترفع تجربة الانتظار والمبيعات",
+      features: features([
+        "كل مزايا الأساسية",
+        "طلب منتجات إضافية من الجوال أثناء الانتظار",
+        "ألعاب تفاعلية فردية وجماعية في شاشة الانتظار",
+        "تجربة انتظار بهوية علامتكم: ألوانكم وشعاركم وشاشتكم",
+        "تقرير شهري مفصّل بمؤشرات الأداء والبيانات التشغيلية",
+      ]),
+      action: { label: "اشترك الآن", href: signup("growth") },
       featured: true,
       badge: "مقترحة",
     },
     {
-      id: "plan-3",
-      name: "اسم الباقة 3",
+      id: "scale",
+      name: "التوسع",
       price: { monthly: null, yearly: null },
-      description: "لأكثر من فرع، مع إعداد يناسبك (يُحدد لاحقًا).",
-      features: [...coreFeatures, pendingFeature, pendingFeature],
+      priceLabel: "حسب الطلب",
+      description: "للسلاسل والمنشآت متعددة الفروع، بإعداد يناسب حجمكم",
+      features: features([
+        "كل مزايا النمو",
+        "لوحة تحكم موحّدة لكل الفروع",
+        "مقارنة أداء الفروع وأوقات الانتظار بينها",
+        "ربط مع نظام نقاط البيع (حسب النظام المستخدم)",
+        "صلاحيات للمدراء حسب الفرع أو المنطقة",
+        "مدير حساب ودعم مخصص",
+      ]),
       action: { label: "احجز اجتماعًا", href: routes.bookMeeting },
     },
   ],

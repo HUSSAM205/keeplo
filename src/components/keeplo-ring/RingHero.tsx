@@ -88,8 +88,7 @@ export function RingHero() {
           <div className="flex w-full flex-col items-center gap-md">
             <p data-reveal="" style={revealOrder(0)} className="flex">
               <RingLogo
-                className="gap-[6.4px] text-brand-secondary md:gap-xs"
-                markClassName="size-[27px] md:size-[34px]"
+                className="text-brand-secondary"
                 textClassName="text-[1rem] leading-6 md:text-[1.25rem] md:leading-[1.875rem]"
               />
             </p>
@@ -140,16 +139,16 @@ export function RingHero() {
           <ul
             data-reveal=""
             style={revealOrder(4)}
-            className="flex w-full flex-wrap justify-center gap-xs min-[384px]:justify-between md:w-auto md:justify-center"
+            className="flex w-full flex-wrap justify-center gap-2xs min-[400px]:justify-between min-[400px]:gap-xs md:w-auto md:justify-center"
           >
-            {/* Spread across the row as in Figma; on very narrow phones the last chip
-                wraps to a second, centred row. */}
+            {/* Spread across the row as in Figma. On narrow phones (below 400px) the chips
+                get tighter padding, and below 360px smaller text, so all three stay on one row. */}
             {content.oldWay.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-xs rounded-full border border-border-default bg-ring-surface-card px-md py-xs type-body-sm-medium whitespace-nowrap text-text-secondary"
+                className="flex items-center gap-2xs rounded-full border border-border-default bg-ring-surface-card px-sm py-xs type-body-xs-medium whitespace-nowrap text-text-secondary min-[360px]:type-body-sm-medium min-[400px]:gap-xs min-[400px]:px-md"
               >
-                <CloseIcon className="size-4 text-brand-secondary" />
+                <CloseIcon className="size-3.5 text-brand-secondary min-[400px]:size-4" />
                 {item}
               </li>
             ))}

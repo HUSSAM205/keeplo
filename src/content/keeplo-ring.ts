@@ -5,6 +5,16 @@
  * the components.
  */
 import { navActions, routes, type NavLink } from "./navigation";
+import { products } from "./products";
+import type { StaticImageData } from "next/image";
+import customerOrderPage from "@/assets/images/keeplo-ring-steps/customer-1-order-page.jpg";
+import customerStatus from "@/assets/images/keeplo-ring-steps/customer-2-status.jpg";
+import customerReady from "@/assets/images/keeplo-ring-steps/customer-3-ready.jpg";
+import customerFeedback from "@/assets/images/keeplo-ring-steps/customer-4-feedback.jpg";
+import businessReceipt from "@/assets/images/keeplo-ring-steps/business-1-receipt.jpg";
+import businessOrders from "@/assets/images/keeplo-ring-steps/business-2-orders.jpg";
+import businessReady from "@/assets/images/keeplo-ring-steps/business-3-ready.jpg";
+import businessDisplay from "@/assets/images/keeplo-ring-steps/business-4-display.jpg";
 
 /** In-page section anchors (ids), shared by the page nav and the sections. */
 export const ringSectionIds = {
@@ -72,7 +82,9 @@ export type RingStepVideo = {
 export type RingHowItWorksStep = {
   title: string;
   description: string;
-  /** Not recorded yet: null shows the marked placeholder in the device. */
+  /** Still screen of the step (client screenshot), shown when there is no clip. */
+  image: StaticImageData | null;
+  /** Pre-recorded clip; wins over `image`. With neither, a marked placeholder shows. */
   video: RingStepVideo | null;
 };
 
@@ -103,10 +115,10 @@ export const ringHowItWorksContent: RingHowItWorksContent = {
       label: "للعميل",
       device: "phone",
       steps: [
-        { title: "بدون تطبيق ولا حساب", description: "يمسح الكود، وتفتح له صفحة طلبه على طول.", video: null },
-        { title: "حالة طلبه على جواله", description: "يعرف وين وصل طلبه، ويضيف عليه بضغطة وهو ينتظر.", video: null },
-        { title: "تنبيه أول ما يجهز", description: "ينبهه جواله، وما يحتاج تنادي اسمه.", video: null },
-        { title: "صوته يوصلك", description: "يعطيك رأيه بعد ما يستلم، في ثواني.", video: null },
+        { title: "بدون تطبيق ولا حساب", description: "يمسح الكود، وتفتح له صفحة طلبه على طول.", image: customerOrderPage, video: null },
+        { title: "حالة طلبه على جواله", description: "يعرف وين وصل طلبه، ويضيف عليه بضغطة وهو ينتظر.", image: customerStatus, video: null },
+        { title: "تنبيه أول ما يجهز", description: "ينبهه جواله، وما يحتاج تنادي اسمه.", image: customerReady, video: null },
+        { title: "صوته يوصلك", description: "يعطيك رأيه بعد ما يستلم، في ثواني.", image: customerFeedback, video: null },
       ],
     },
     {
@@ -114,10 +126,10 @@ export const ringHowItWorksContent: RingHowItWorksContent = {
       label: "للمنشأة",
       device: "tablet",
       steps: [
-        { title: "الكود مع الفاتورة", description: "كل طلب يطلع له كود خاص، ينطبع مع الفاتورة.", video: null },
-        { title: "كل الطلبات قدامك", description: "شاشة وحدة فيها كل طلب وكم صار له.", video: null },
-        { title: "ضغطة وحدة: جاهز", description: "فريقك يضغط جاهز، وجوال العميل يرن على طول.", video: null },
-        { title: "كاونتر أهدى", description: "أسئلة أقل، وزحمة أقل، وفريق مرتاح.", video: null },
+        { title: "الكود مع الفاتورة", description: "كل طلب يطلع له كود خاص، ينطبع مع الفاتورة.", image: businessReceipt, video: null },
+        { title: "كل الطلبات قدامك", description: "شاشة وحدة فيها كل طلب وكم صار له.", image: businessOrders, video: null },
+        { title: "ضغطة وحدة: جاهز", description: "فريقك يضغط جاهز، وجوال العميل يرن على طول.", image: businessReady, video: null },
+        { title: "كاونتر أهدى", description: "أسئلة أقل، وزحمة أقل، وفريق مرتاح.", image: businessDisplay, video: null },
       ],
     },
   ],
@@ -372,7 +384,8 @@ export const ringPromoContent: PromoBandContent = {
   description: "حل للمطاعم والكوفيهات يخلّي انتظار الطلب واستلامه أوضح لعميلك، وأخف على فريقك.",
   primaryAction: { label: "استعرض الباقات", href: anchor(ringSectionIds.pricing) },
   secondaryAction: { label: "تواصل معنا", href: routes.contact },
-  image: null,
+  // Same client mockup as the Keeplo Ring product card.
+  image: products.find((product) => product.slug === "keeplo-ring")?.visual ?? null,
   imagePlaceholder: "عرض بصري للمنتج (يُحدد لاحقًا)",
 };
 
