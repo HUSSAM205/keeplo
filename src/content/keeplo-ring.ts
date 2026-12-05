@@ -238,7 +238,11 @@ export const ringVideoContent: RingVideoContent = {
     "شوف كيف يغيّر Keeplo Ring تجربة انتظار الطلبات من أول لحظة. من تسجيل الطلب وربطه بجوال العميل، إلى متابعة حالته واستلام تنبيه فور ما يكون جاهز، بدون أجهزة نداء تقليدية أو انتظار عند الكاونتر.",
   primaryAction: { label: "جرّب بنفسك", href: routes.keeploRingTry },
   secondaryAction: { label: "استعرض الباقات", href: anchor(ringSectionIds.pricing) },
-  video: null,
+  video: {
+    src: "/videos/keeplo-ring-demo.mp4",
+    poster: "/images/keeplo-ring-demo-poster.jpg",
+    duration: "0:25",
+  },
 };
 
 /** Figma placeholders on the video card, and labels with no visible text in the design. */
